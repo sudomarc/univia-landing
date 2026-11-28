@@ -22,8 +22,6 @@ const footerGroups = [
 ];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="site-footer px-5 py-14 sm:px-8">
       <div className="mx-auto max-w-7xl">
@@ -61,7 +59,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p className="m-0">© {currentYear} UNIVIA. Tous droits réservés.</p>
+          <p className="m-0">© UNIVIA. Tous droits réservés.</p>
           <a href="#accueil" className="footer-link">Retour en haut ↑</a>
         </div>
       </div>
