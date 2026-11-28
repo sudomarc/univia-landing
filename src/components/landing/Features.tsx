@@ -2,78 +2,67 @@ const featureGroups = [
   {
     category: "Pointage intelligent",
     features: [
-      { title: "Identification par QR", description: "Scan rapide et fiable des cartes élèves via caméra navigateur ou application native." },
-      { title: "Association cours actif", description: "Le serveur détermine automatiquement le cours en cours selon la classe de l'élève et l'horaire." },
-      { title: "Validation serveur", description: "Chaque pointage est validé côté serveur avec horodatage précis (fuseau Conakry)." },
-      { title: "Anti-doublon", description: "Protection contre les scans multiples d'une même carte pour un même cours." },
-      { title: "Confirmation explicite", description: "L'agent valide visuellement le résultat avant l'enregistrement définitif." },
+      { title: "Identification par QR", description: "Lecture des cartes élèves depuis le navigateur ou l’application mobile." },
+      { title: "Association au cours", description: "Prise en compte de la classe et du cours actif lors du pointage." },
+      { title: "Validation du pointage", description: "Confirmation du résultat avant son enregistrement définitif." },
+      { title: "Prévention des doublons", description: "Contrôle des scans répétés pour un même cours." },
     ],
   },
   {
     category: "Suivi des présences",
     features: [
-      { title: "Consultation temps réel", description: "Vue immédiate des présents, non pointés et absents par classe, cours et date." },
-      { title: "Historique par élève", description: "Parcours complet de présence de chaque élève avec filtres date, classe, cours." },
-      { title: "Saisie manuelle", description: "Correction et ajout de présences selon les autorisations (motif obligatoire)." },
-      { title: "Exports CSV", description: "Téléchargement des listes de présence et d'absence avec filtres appliqués." },
-      { title: "Impression dédiée", description: "Mise en page optimisée pour l'impression des registres d'appel et absences." },
+      { title: "Vue par classe et cours", description: "Consultation des présents, absents et pointages enregistrés." },
+      { title: "Historique par élève", description: "Retrouver les informations de présence selon la période." },
+      { title: "Saisie et correction", description: "Gérer les ajustements selon les autorisations applicables." },
+      { title: "Exports et impression", description: "Préparer des listes de présence et d’absence." },
     ],
   },
   {
-    category: "Gestion académique & financière",
+    category: "Gestion de l’établissement",
     features: [
-      { title: "Élèves & cours", description: "Gestion complète des étudiants, classes (niveau, option, département), cours et enseignants." },
-      { title: "Frais de scolarité", description: "Attendus, réglés, soldes et statuts par élève avec filtres classe et statut (réglé/partiel/impayé)." },
-      { title: "Comptabilité", description: "Grand livre unifié (recettes frais + dépenses), solde, dépenses par catégorie, période." },
-      { title: "Règlements", description: "Enregistrement des paiements élèves avec détection de doublons (même élève + frais + montant + date)." },
-      { title: "Dépenses", description: "Saisie des dépenses de l'établissement avec catégories et export CSV du grand livre." },
+      { title: "Élèves et classes", description: "Centraliser les profils, niveaux, classes et informations associées." },
+      { title: "Cours et enseignants", description: "Organiser les cours et les rattachements pédagogiques." },
+      { title: "Scolarité", description: "Consulter les frais, règlements et situations par élève." },
+      { title: "Comptabilité", description: "Suivre les recettes et dépenses enregistrées dans le système." },
     ],
   },
   {
-    category: "Outils direction & cartes",
+    category: "Outils de pilotage",
     features: [
-      { title: "Indicateurs du jour", description: "Effectif, présents, scans, cours prévus — vue d'ensemble en un coup d'œil." },
-      { title: "Génération cartes QR", description: "Création et impression des cartes élèves par classe ou promotion (format PNG optimisé)." },
-      { title: "Absences imprimables", description: "Listes d'absences (cours terminés sans scan) prêtes à imprimer ou exporter." },
-      { title: "Filtres multiples", description: "Date, classe, cours, élève — tous combinables pour affiner les vues et exports." },
-      { title: "Rôles ADMIN/DEV", description: "Gestion des accès : administration standard et rôle développeur pour le jeu de test 24/7." },
+      { title: "Indicateurs de suivi", description: "Accéder à une vue d’ensemble des activités et présences." },
+      { title: "Cartes QR", description: "Générer et réimprimer les cartes élèves depuis l’espace de gestion." },
+      { title: "Filtres combinés", description: "Affiner les vues par date, classe, cours ou élève." },
+      { title: "Gestion des accès", description: "Adapter l’accès aux outils selon les rôles configurés." },
     ],
   },
 ];
 
 export default function Features() {
   return (
-    <section id="fonctionnalites" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface" aria-labelledby="features-title">
-      <div className="max-w-7xl mx-auto">
-        <header className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">
-            Fonctionnalités
-          </p>
-          <h2 id="features-title" className="mb-4 text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-ink">
-            Ce que UNIVIA fait pour votre établissement
+    <section id="fonctionnalites" className="section-space bg-white" aria-labelledby="features-title">
+      <div className="section-container">
+        <header className="section-header">
+          <p className="section-kicker">Fonctionnalités</p>
+          <h2 id="features-title" className="section-title">
+            Les outils essentiels réunis au même endroit
           </h2>
-          <p className="text-lg leading-relaxed text-ink-soft">
-            Des outils concrets pour le pointage, le suivi, la gestion académique et financière.
+          <p className="section-description">
+            Du pointage quotidien au suivi administratif, UNIVIA rassemble les
+            fonctions utiles à la gestion de l’établissement.
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" role="list">
-          {featureGroups.map((group, groupIndex) => (
-            <article key={groupIndex} className="bg-bg border border-line rounded-xl p-8 hover:shadow-lg hover:border-line-soft transition-all duration-200" role="listitem">
-              <header className="mb-6 pb-4 border-b border-line">
-                <h3 className="text-lg font-bold text-primary">{group.category}</h3>
-              </header>
-              <ul className="list-none m-0 p-0 space-y-6">
-                {group.features.map((feature, featureIndex) => (
-                  <li key={featureIndex} className="flex gap-3 items-start">
-                    <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 mt-0.5 bg-success-bg text-success rounded-lg">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4" aria-hidden="true">
-                        <path d="M20 6L9 17l-5-5" />
-                      </svg>
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="mb-1 text-base font-semibold text-ink leading-snug">{feature.title}</h4>
-                      <p className="text-sm leading-normal text-ink-soft">{feature.description}</p>
+        <div className="section-grid-four">
+          {featureGroups.map((group) => (
+            <article className="feature-group" key={group.category}>
+              <h3 className="feature-group-title">{group.category}</h3>
+              <ul className="feature-list">
+                {group.features.map((feature) => (
+                  <li key={feature.title}>
+                    <span className="feature-check" aria-hidden="true">✓</span>
+                    <div>
+                      <strong>{feature.title}</strong>
+                      <p>{feature.description}</p>
                     </div>
                   </li>
                 ))}

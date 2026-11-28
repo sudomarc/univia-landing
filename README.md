@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UNIVIA — Landing page
 
-## Getting Started
+Site de présentation d’UNIVIA, une solution de pointage scolaire par carte QR et de suivi des présences.
 
-First, run the development server:
+## Stack
+
+- Next.js 16.4.6 — App Router
+- React 19.3
+- TypeScript 5
+- Tailwind CSS 4
+- Turbopack
+
+## Prérequis
+
+- Node.js 20.9 ou version ultérieure
+- npm
+
+## Installation
+
+```bash
+npm ci
+```
+
+## Développement
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est disponible sur [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vérifications
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Organisation
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+  app/
+    globals.css
+    layout.tsx
+    page.tsx
+  components/
+    landing/
+      Applications.tsx
+      CTA.tsx
+      Connectivity.tsx
+      FAQ.tsx
+      Features.tsx
+      Footer.tsx
+      Header.tsx
+      Hero.tsx
+      HowItWorks.tsx
+      Security.tsx
+      TargetAudience.tsx
+      VideoSection.tsx
+public/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contenu
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+La page est composée de sections consacrées au fonctionnement, aux fonctionnalités, aux applications, à la connectivité, à la sécurité et aux questions fréquentes.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les éléments présentés comme illustrations d’interface ne représentent pas des données réelles. Les vidéos de démonstration ne sont pas encore présentes dans le dossier `public/`.

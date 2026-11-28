@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "UNIVIA — Système intelligent de gestion des présences scolaires par QR code",
+  title: {
+    default: "UNIVIA — Gestion des présences scolaires",
+    template: "%s | UNIVIA",
+  },
   description:
-    "UNIVIA modernise le pointage scolaire grâce aux cartes QR code, au suivi en temps réel des présences et à un tableau de bord centralisé pour les établissements en Guinée.",
+    "UNIVIA aide les établissements scolaires à organiser le pointage par carte QR, consulter les présences et centraliser le suivi administratif.",
+  applicationName: "UNIVIA",
   openGraph: {
-    title: "UNIVIA — Présence scolaire par QR code",
+    title: "UNIVIA — Gestion des présences scolaires",
     description:
-      "Suivi des présences scolaires par QR code : scan en salle, tableau de bord direction, fonctionnement hors ligne.",
+      "Pointage par carte QR, suivi des présences et outils de gestion pour les établissements scolaires.",
     type: "website",
     locale: "fr_GN",
     siteName: "UNIVIA",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "UNIVIA — Présence scolaire par QR code",
+    card: "summary",
+    title: "UNIVIA — Gestion des présences scolaires",
     description:
-      "Système intelligent de gestion des présences scolaires par QR code pour établissements en Guinée.",
+      "Pointage par carte QR, suivi des présences et outils de gestion pour les établissements scolaires.",
   },
   robots: {
     index: true,
@@ -25,14 +30,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-bg text-ink">{children}</body>
+    <html lang="fr">
+      <body className="site-body min-h-screen flex flex-col">{children}</body>
     </html>
   );
 }

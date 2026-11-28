@@ -4,44 +4,44 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "Comment fonctionne le pointage QR ?",
+    question: "Comment fonctionne le pointage par QR code ?",
     answer:
-      "Chaque élève possède une carte physique avec un code QR unique. L'agent de pointage utilise le scanner (PWA dans le navigateur ou application mobile Android) pour lire le QR. Le serveur identifie l'élève, détermine le cours actif selon sa classe et l'horaire, puis l'agent confirme le pointage. La présence est enregistrée avec horodatage précis (fuseau Conakry) et protection anti-doublon.",
+      "Chaque élève dispose d’une carte associée à son profil. L’agent utilise le scanner pour lire le code. Le système identifie l’élève et le contexte du cours, puis prépare le pointage pour confirmation.",
   },
   {
-    question: "Faut-il une connexion Internet permanente ?",
+    question: "Faut-il une connexion Internet en permanence ?",
     answer:
-      "Non. Le scanner fonctionne hors ligne. Les pointages sont stockés localement dans une file persistante (IndexedDB) avec l'état « EN ATTENTE ». Dès le retour de la connexion, la synchronisation s'effectue automatiquement. Le serveur confirme chaque pointage (ok, doublon, ou erreur). Un pointage hors ligne n'est jamais considéré comme validé tant que le serveur n'a pas répondu.",
+      "Le scanner prévoit un fonctionnement hors ligne. Les pointages non synchronisés restent identifiés comme étant en attente sur l’appareil, puis sont transmis lorsque la connexion revient. Ils ne doivent pas être considérés comme confirmés avant la réponse du serveur.",
   },
   {
-    question: "Qui peut consulter les présences ?",
+    question: "Qui peut consulter les informations de présence ?",
     answer:
-      "Seuls les comptes authentifiés avec le rôle admin (direction, personnel administratif, comptables) ont accès au dashboard. Les agents de pointage accèdent uniquement à l'interface de scan. Les élèves et parents n'ont pas d'application dédiée — ils pointent uniquement via leur carte QR physique.",
+      "L’accès aux espaces de consultation dépend des comptes et des rôles configurés pour l’établissement. Les agents disposent d’un parcours de scan adapté à leur mission.",
   },
   {
-    question: "Comment récupérer les statistiques de présence ?",
+    question: "Peut-on retrouver l’historique d’un élève ?",
     answer:
-      "Le dashboard propose des indicateurs en temps réel (effectif, présents, scans, cours prévus) et des vues filtrées par date, classe, cours et élève. Les exports CSV sont disponibles pour les présences, absences, frais de scolarité et comptabilité. L'impression directe des registres et listes d'absences est intégrée (mise en page dédiée).",
+      "Les outils de gestion permettent de consulter les informations de présence selon différents critères, notamment l’élève, la classe, le cours et la période.",
   },
   {
-    question: "Peut-on utiliser UNIVIA dans différents types d'établissements ?",
+    question: "UNIVIA convient-il à différents types d’établissements ?",
     answer:
-      "Oui. Le modèle de données prend en charge les niveaux : maternelle, primaire, collège, lycée, université. Les classes ont des options (sections, séries, parcours/année) et départements (université). Le système s'adapte aux écoles, collèges, lycées et établissements d'enseignement supérieur en Guinée.",
+      "Le modèle de gestion est pensé pour les structures scolaires et les établissements d’enseignement qui organisent leurs activités autour des élèves, des classes, des cours et des présences.",
   },
   {
     question: "Comment obtenir une démonstration ?",
     answer:
-      "Accédez à l'espace direction via la page de connexion. Un jeu de test 24/7 (classe [TEST UNIQUEMENT] VerifyCheck — disponibilité 24/7, 3 élèves fictifs, cours 00:00–23:59 tous les jours) est disponible après migration de la base. Ce jeu de test est réservé au rôle dev et n'est pas visible par les comptes admin standards.",
+      "Les coordonnées de contact et les modalités de démonstration doivent être communiquées par l’équipe UNIVIA. Cette page présente actuellement les fonctionnalités et les interfaces de la solution.",
   },
   {
-    question: "Les données des élèves sont-elles protégées ?",
+    question: "Comment les accès et les données sont-ils protégés ?",
     answer:
-      "Oui. Minimisation des données collectées (pas de photos). QR code non prévisible. Authentification par session cookie sécurisée. Row Level Security (RLS) sur toutes les tables PostgreSQL. Clés service_role uniquement côté serveur. Journal d'audit append-only. Aucune donnée sensible de paiement stockée. Conformité aux bonnes pratiques pour données de mineurs.",
+      "La solution prévoit une gestion des utilisateurs, des rôles et des contrôles côté serveur. La sécurité effective dépend également de la configuration et de la maintenance de l’environnement de production.",
   },
   {
-    question: "Quelle est la différence entre la PWA et l'application mobile ?",
+    question: "Quelle est la différence entre le scanner PWA et l’application mobile ?",
     answer:
-      "La PWA (Scanner) s'installe depuis le navigateur, utilise la caméra via BarcodeDetector natif (fallback html5-qrcode), fonctionne hors ligne avec IndexedDB. L'application mobile (React Native/Expo) utilise le scan natif, même file hors ligne, synchronisation au premier plan. Les deux partagent la même API et la même file de synchronisation.",
+      "Le scanner PWA s’utilise depuis un navigateur compatible et peut être installé comme application web. L’application mobile est destinée aux appareils Android. Les deux outils accompagnent le pointage par QR.",
   },
 ];
 
@@ -49,45 +49,65 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
+    setOpenIndex((current) => (current === index ? null : index));
   };
 
   return (
-    <section id="faq" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-bg" aria-labelledby="faq-title">
-      <div className="max-w-3xl mx-auto">
-        <header className="text-center mb-12 lg:mb-16">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">
-            Questions fréquentes
-          </p>
-          <h2 id="faq-title" className="mb-4 text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-ink">
-            FAQ
+    <section id="faq" className="section-space bg-bg" aria-labelledby="faq-title">
+      <div className="section-container">
+        <header className="section-header">
+          <p className="section-kicker">Questions fréquentes</p>
+          <h2 id="faq-title" className="section-title">
+            Ce qu’il faut savoir sur UNIVIA
           </h2>
-          <p className="text-lg leading-relaxed text-ink-soft">
-            Les réponses aux questions les plus courantes sur UNIVIA.
+          <p className="section-description">
+            Les réponses aux questions les plus courantes sur le pointage et
+            les outils de gestion.
           </p>
         </header>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <details
-              key={index}
-              className="bg-surface border border-line rounded-xl overflow-hidden hover:shadow hover:border-line-soft transition-all duration-200"
-              open={openIndex === index}
-              onToggle={() => toggle(index)}
-            >
-              <summary className="flex items-center justify-between p-6 cursor-pointer list-none select-none">
-                <span className="text-base font-semibold text-ink leading-snug pr-6">{faq.question}</span>
-                <span className="flex-shrink-0 flex items-center justify-center w-7 h-7 text-ink-soft transition-transform duration-200" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
-                </span>
-              </summary>
-              <div className="px-6 pb-6 animate-slide-down">
-                <p className="text-base leading-relaxed text-ink-soft">{faq.answer}</p>
-              </div>
-            </details>
-          ))}
+        <div className="mx-auto grid max-w-4xl gap-3">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            const triggerId = `faq-trigger-${index}`;
+            const panelId = `faq-panel-${index}`;
+
+            return (
+              <article className="faq-item" key={faq.question}>
+                <h3 className="m-0">
+                  <button
+                    id={triggerId}
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggle(index)}
+                  >
+                    <span>{faq.question}</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className={`faq-chevron h-5 w-5 ${isOpen ? "is-open" : ""}`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  className="faq-panel"
+                  role="region"
+                  aria-labelledby={triggerId}
+                  hidden={!isOpen}
+                >
+                  {faq.answer}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

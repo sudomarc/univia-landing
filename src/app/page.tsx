@@ -14,8 +14,11 @@ import Footer from "@/components/landing/Footer";
 export default function Home() {
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Aller au contenu principal
+      </a>
       <Header />
-      <main id="main-content" role="main" className="flex-1">
+      <main id="main-content" className="flex-1">
         <Hero />
         <HowItWorks />
         <Features />
