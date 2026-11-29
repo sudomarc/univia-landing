@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DynamicExplorerButton from "@/components/landing/DynamicExplorerButton";
 import Link from "next/link";
 
 const navLinks = [
@@ -69,7 +70,7 @@ export default function Header() {
           aria-label="UNIVIA — Accueil"
           onClick={closeMenu}
         >
-          <span className="brand-mark" aria-hidden="true">
+          <span className="brand-mark text-ink-on-primary" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
               <path
                 d="m5 12.5 4.2 4.2L19.5 6.5"
@@ -94,10 +95,7 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex">
-          <a className="action-button action-button-primary" href="#decouvrir">
-            Explorer UNIVIA
-            <span aria-hidden="true">→</span>
-          </a>
+          <DynamicExplorerButton />
         </div>
 
         <button
@@ -145,14 +143,7 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <a
-            className="action-button action-button-primary mt-3 w-full"
-            href="#decouvrir"
-            onClick={closeMenu}
-          >
-            Explorer UNIVIA
-            <span aria-hidden="true">→</span>
-          </a>
+          <DynamicExplorerButton />
         </nav>
       </div>
     </header>

@@ -1,3 +1,4 @@
+import DynamicExplorerButton from "@/components/landing/DynamicExplorerButton";
 import Link from "next/link";
 
 export default function CTA() {
@@ -15,10 +16,7 @@ export default function CTA() {
               conçus pour accompagner les équipes de votre établissement.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="#fonctionnalites" className="action-button border border-white bg-white text-primary hover:bg-surface-soft">
-                Explorer les fonctionnalités
-                <span aria-hidden="true">→</span>
-              </Link>
+              <DynamicExplorerButton />
               <Link href="#applications" className="action-button border border-white/40 bg-transparent text-white hover:bg-white/10">
                 Voir les applications
               </Link>
