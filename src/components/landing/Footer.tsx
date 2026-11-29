@@ -1,6 +1,6 @@
 const footerGroups = [
   {
-    title: "La plateforme",
+    title: "Découvrir",
     links: [
       { href: "#fonctionnement", label: "Fonctionnement" },
       { href: "#fonctions", label: "Fonctionnalités" },
@@ -11,7 +11,7 @@ const footerGroups = [
     title: "Informations",
     links: [
       { href: "#hors-ligne", label: "Mode hors ligne" },
-      { href: "#securite", label: "Données et accès" },
+      { href: "#securite", label: "Sécurité et accès" },
       { href: "#faq", label: "Questions fréquentes" },
     ],
   },
@@ -21,10 +21,14 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <div className="footer-main">
-          <div className="footer-brand-block">
-            <a className="brand brand--footer" href="#accueil" aria-label="UNIVIA, retour en haut">
-              <span className="brand-symbol" aria-hidden="true">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a
+              className="footer-logo"
+              href="#accueil"
+              aria-label="UNIVIA, retour à l’accueil"
+            >
+              <span className="footer-logo-mark" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none">
                   <path
                     d="M7 16.5 13 22l12-13"
@@ -35,28 +39,51 @@ export default function Footer() {
                   />
                 </svg>
               </span>
-              <span className="brand-word">UNIVIA</span>
+              <span className="footer-logo-name">UNIVIA</span>
             </a>
-            <p>
-              Le pointage par carte QR et le suivi des présences, pensés pour
-              les établissements scolaires.
+
+            <p className="footer-tagline">
+              Le pointage par carte QR et le suivi des présences scolaires,
+              réunis dans un espace clair.
             </p>
-            <span className="footer-location">Conakry · Guinée</span>
+
+            <a
+              className="footer-app-link"
+              href="https://univiaschool.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ouvrir UNIVIA
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
-          {footerGroups.map((group) => (
-            <nav className="footer-group" key={group.title} aria-label={group.title}>
-              <h2>{group.title}</h2>
-              {group.links.map((link) => (
-                <a href={link.href} key={link.href}>{link.label}</a>
-              ))}
-            </nav>
-          ))}
+          <div className="footer-navigation">
+            {footerGroups.map((group) => (
+              <nav
+                className="footer-navigation-group"
+                key={group.title}
+                aria-label={group.title}
+              >
+                <h2>{group.title}</h2>
+                <ul>
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© UNIVIA. Tous droits réservés.</span>
-          <a href="#accueil">Retour en haut ↑</a>
+          <p>© UNIVIA. Tous droits réservés.</p>
+          <a href="#accueil">
+            Retour en haut
+            <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </div>
     </footer>
