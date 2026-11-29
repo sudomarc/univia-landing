@@ -1,5 +1,18 @@
-const featureCards = [
+import React from "react";
+
+interface FeatureCard {
+  id: string;
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  tags: readonly string[];
+  style: string;
+}
+
+const featureCards: readonly FeatureCard[] = [
   {
+    id: "pointage",
     number: "01",
     category: "POINTAGE",
     title: "Identifier chaque élève simplement.",
@@ -9,6 +22,7 @@ const featureCards = [
     style: "feature-card--primary",
   },
   {
+    id: "suivi",
     number: "02",
     category: "SUIVI",
     title: "Retrouver les présences au bon niveau.",
@@ -18,6 +32,7 @@ const featureCards = [
     style: "feature-card--light",
   },
   {
+    id: "organisation",
     number: "03",
     category: "ORGANISATION",
     title: "Donner à chaque équipe une vue claire.",
@@ -26,15 +41,15 @@ const featureCards = [
     tags: ["Établissement", "Équipes", "Accès par rôle"],
     style: "feature-card--dark",
   },
-];
+] as const;
 
-export default function Features() {
+function FeaturesInner(): React.ReactElement {
   return (
-    <section id="fonctions" className="section section--soft">
+    <section id="features" className="section section--soft" aria-labelledby="features-heading">
       <div className="section-inner">
         <div className="section-heading">
           <p className="section-label">Ce que la plateforme apporte</p>
-          <h2>Moins de dispersion. Plus de visibilité.</h2>
+          <h2 id="features-heading">Moins de dispersion. Plus de visibilité.</h2>
           <p>
             UNIVIA met l’accent sur le parcours de présence et les informations
             qui aident les équipes à suivre les activités de l’établissement.
@@ -43,21 +58,21 @@ export default function Features() {
 
         <div className="feature-grid">
           {featureCards.map((feature) => (
-            <article className={"feature-card " + feature.style} key={feature.number}>
+            <article className={`feature-card ${feature.style}`} key={feature.id} aria-labelledby={`feature-${feature.id}-title`}>
               <div className="feature-card-top">
                 <span>{feature.category}</span>
                 <span>{feature.number}</span>
               </div>
-              <h3>{feature.title}</h3>
+              <h3 id={`feature-${feature.id}-title`}>{feature.title}</h3>
               <p>{feature.description}</p>
               <ul>
-                {feature.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                {feature.tags.map((tag, index) => <li key={`${feature.id}-${index}`}>{tag}</li>)}
               </ul>
             </article>
           ))}
         </div>
 
-        <aside className="roadmap-note">
+        <aside className="roadmap-note" role="status" aria-live="polite">
           <span className="roadmap-indicator" aria-hidden="true">+</span>
           <div>
             <strong>Des modules complémentaires sont en préparation.</strong>
@@ -73,3 +88,7 @@ export default function Features() {
     </section>
   );
 }
+
+FeaturesInner.displayName = "Features";
+
+export default React.memo(FeaturesInner);

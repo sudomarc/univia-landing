@@ -1,23 +1,37 @@
-const footerGroups = [
+import React from "react";
+
+interface FooterLink {
+  href: string;
+  label: string;
+}
+
+interface FooterGroup {
+  title: string;
+  links: readonly FooterLink[];
+}
+
+const footerGroups: readonly FooterGroup[] = [
   {
     title: "Découvrir",
     links: [
-      { href: "#fonctionnement", label: "Fonctionnement" },
-      { href: "#fonctions", label: "Fonctionnalités" },
+      { href: "#how-it-works", label: "Fonctionnement" },
+      { href: "#features", label: "Fonctionnalités" },
       { href: "#applications", label: "Applications" },
     ],
   },
   {
     title: "Informations",
     links: [
-      { href: "#hors-ligne", label: "Mode hors ligne" },
-      { href: "#securite", label: "Sécurité et accès" },
+      { href: "#connectivity", label: "Mode hors ligne" },
+      { href: "#security", label: "Sécurité et accès" },
       { href: "#faq", label: "Questions fréquentes" },
     ],
   },
-];
+] as const;
 
-export default function Footer() {
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://univiaschool.vercel.app";
+
+function FooterInner(): React.ReactElement {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -25,7 +39,7 @@ export default function Footer() {
           <div className="footer-brand">
             <a
               className="footer-logo"
-              href="#accueil"
+              href="#home"
               aria-label="UNIVIA, retour à l’accueil"
             >
               <span className="footer-logo-mark" aria-hidden="true">
@@ -49,7 +63,7 @@ export default function Footer() {
 
             <a
               className="footer-app-link"
-              href="https://univiaschool.vercel.app"
+              href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -60,15 +74,11 @@ export default function Footer() {
 
           <div className="footer-navigation">
             {footerGroups.map((group) => (
-              <nav
-                className="footer-navigation-group"
-                key={group.title}
-                aria-label={group.title}
-              >
+              <nav className="footer-navigation-group" key={group.title}>
                 <h2>{group.title}</h2>
                 <ul>
                   {group.links.map((link) => (
-                    <li key={link.href}>
+                    <li key={`${group.title}-${link.href}`}>
                       <a href={link.href}>{link.label}</a>
                     </li>
                   ))}
@@ -79,8 +89,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© UNIVIA. Tous droits réservés.</p>
-          <a href="#accueil">
+          <small>© UNIVIA. Tous droits réservés.</small>
+          <a href="#home" aria-label="Retour en haut de la page">
             Retour en haut
             <span aria-hidden="true">↑</span>
           </a>
@@ -89,3 +99,7 @@ export default function Footer() {
     </footer>
   );
 }
+
+FooterInner.displayName = "Footer";
+
+export default React.memo(FooterInner);

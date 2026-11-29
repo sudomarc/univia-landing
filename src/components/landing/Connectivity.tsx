@@ -1,18 +1,27 @@
-const syncSteps = [
-  { number: "01", title: "Scan", detail: "La carte est lue." },
-  { number: "02", title: "En attente", detail: "Le pointage est conservé localement." },
-  { number: "03", title: "Synchronisation", detail: "Les éléments en attente sont transmis." },
-  { number: "04", title: "Confirmation", detail: "Le serveur confirme le traitement." },
-];
+import React from "react";
 
-export default function Connectivity() {
+interface SyncStep {
+  id: string;
+  number: string;
+  title: string;
+  detail: string;
+}
+
+const syncSteps: readonly SyncStep[] = [
+  { id: "scan", number: "01", title: "Scan", detail: "La carte est lue." },
+  { id: "waiting", number: "02", title: "En attente", detail: "Le pointage est conservé localement." },
+  { id: "sync", number: "03", title: "Synchronisation", detail: "Les éléments en attente sont transmis." },
+  { id: "confirm", number: "04", title: "Confirmation", detail: "Le serveur confirme le traitement." },
+] as const;
+
+function ConnectivityInner(): React.ReactElement {
   return (
-    <section id="hors-ligne" className="section section--dark">
+    <section id="connectivity" className="section section--dark" aria-labelledby="connectivity-heading">
       <div className="section-inner">
         <div className="offline-layout">
           <div className="offline-copy">
             <p className="section-label section-label--light">Continuité de service</p>
-            <h2>Une connexion irrégulière ne doit pas arrêter le pointage.</h2>
+            <h2 id="connectivity-heading">Une connexion irrégulière ne doit pas arrêter le pointage.</h2>
             <p>
               Le parcours hors ligne distingue les opérations conservées sur
               l’appareil de celles qui ont été confirmées par le serveur.
@@ -26,11 +35,11 @@ export default function Connectivity() {
           <div className="sync-panel">
             <div className="sync-panel-heading">
               <span>ÉTATS DE SYNCHRONISATION</span>
-              <span className="sync-indicator"><i /> Parcours illustratif</span>
+              <span className="sync-indicator"><span className="sync-indicator-icon" aria-hidden="true" /> Parcours illustratif</span>
             </div>
             <ol className="sync-list">
               {syncSteps.map((step) => (
-                <li key={step.number}>
+                <li key={step.id}>
                   <span className="sync-step-number">{step.number}</span>
                   <span className="sync-step-copy">
                     <strong>{step.title}</strong>
@@ -50,3 +59,7 @@ export default function Connectivity() {
     </section>
   );
 }
+
+ConnectivityInner.displayName = "Connectivity";
+
+export default React.memo(ConnectivityInner);

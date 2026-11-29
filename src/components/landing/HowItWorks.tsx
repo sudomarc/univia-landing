@@ -1,5 +1,16 @@
-const steps = [
+import React from "react";
+
+interface Step {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  detail: string;
+}
+
+const steps: readonly Step[] = [
   {
+    id: "distribute",
     number: "01",
     title: "Distribuer les cartes QR",
     description:
@@ -7,6 +18,7 @@ const steps = [
     detail: "Une carte · Un profil",
   },
   {
+    id: "scan",
     number: "02",
     title: "Scanner au bon moment",
     description:
@@ -14,22 +26,23 @@ const steps = [
     detail: "Scanner web ou mobile",
   },
   {
+    id: "track",
     number: "03",
     title: "Suivre les présences",
     description:
       "Les équipes consultent les informations enregistrées par élève, classe, cours ou période.",
     detail: "Une vue centralisée",
   },
-];
+] as const;
 
-export default function HowItWorks() {
+function HowItWorksInner(): React.ReactElement {
   return (
-    <section id="fonctionnement" className="section section--white">
+    <section id="how-it-works" className="section section--white" aria-labelledby="how-it-works-heading">
       <div className="section-inner">
         <div className="section-heading section-heading--split">
           <div>
             <p className="section-label">Le parcours</p>
-            <h2>Du scan à la visibilité, sans détour.</h2>
+            <h2 id="how-it-works-heading">Du scan à la visibilité, sans détour.</h2>
           </div>
           <p>
             Un processus compréhensible pour les agents sur le terrain et les
@@ -38,11 +51,11 @@ export default function HowItWorks() {
         </div>
 
         <div className="steps-grid">
-          {steps.map((step) => (
-            <article className="step-card" key={step.number}>
+          {steps.map((step, index) => (
+            <article className="step-card" key={step.id}>
               <div className="step-card-top">
                 <span className="step-number">{step.number}</span>
-                <span className="step-line" aria-hidden="true" />
+                {index < steps.length - 1 && <span className="step-line" aria-hidden="true" />}
               </div>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
@@ -54,3 +67,7 @@ export default function HowItWorks() {
     </section>
   );
 }
+
+HowItWorksInner.displayName = "HowItWorks";
+
+export default React.memo(HowItWorksInner);

@@ -1,5 +1,19 @@
-const applications = [
+import React from "react";
+
+interface Application {
+  id: string;
+  number: string;
+  title: string;
+  audience: string;
+  description: string;
+  features: readonly string[];
+  visual: string;
+  symbol: string;
+}
+
+const APPLICATIONS: readonly Application[] = [
   {
+    id: "web-dashboard",
     number: "01",
     title: "Espace de gestion web",
     audience: "Direction et administration",
@@ -10,6 +24,7 @@ const applications = [
     symbol: "▦",
   },
   {
+    id: "pwa-scanner",
     number: "02",
     title: "Scanner PWA",
     audience: "Agents de pointage",
@@ -20,6 +35,7 @@ const applications = [
     symbol: "⌗",
   },
   {
+    id: "android-app",
     number: "03",
     title: "Application Android",
     audience: "Équipes mobiles",
@@ -31,14 +47,14 @@ const applications = [
   },
 ];
 
-export default function Applications() {
+function ApplicationsInner(): React.ReactElement {
   return (
-    <section id="applications" className="section section--white">
+    <section id="applications" className="section section--white" aria-labelledby="applications-heading">
       <div className="section-inner">
         <div className="section-heading section-heading--split">
           <div>
             <p className="section-label">Un écosystème cohérent</p>
-            <h2>Les bons outils, au bon endroit.</h2>
+            <h2 id="applications-heading">Les bons outils, au bon endroit.</h2>
           </div>
           <p>
             Chaque interface accompagne un moment précis du parcours : gérer,
@@ -47,9 +63,9 @@ export default function Applications() {
         </div>
 
         <div className="applications-grid">
-          {applications.map((app) => (
-            <article className="application-card" key={app.number}>
-              <div className={"application-visual " + app.visual}>
+          {APPLICATIONS.map((app) => (
+            <article className="application-card" key={app.id} aria-labelledby={`app-${app.id}-title`}>
+              <div className={`application-visual ${app.visual}`}>
                 <div className="app-window">
                   <div className="app-window-top">
                     <span className="app-window-brand">UNIVIA</span>
@@ -73,10 +89,10 @@ export default function Applications() {
                   <span>{app.number} / APPLICATION</span>
                   <span>{app.audience}</span>
                 </div>
-                <h3>{app.title}</h3>
+                <h3 id={`app-${app.id}-title`}>{app.title}</h3>
                 <p>{app.description}</p>
                 <ul>
-                  {app.features.map((feature) => <li key={feature}>{feature}</li>)}
+                  {app.features.map((feature, index) => <li key={`${app.id}-${index}`}>{feature}</li>)}
                 </ul>
               </div>
             </article>
@@ -91,3 +107,7 @@ export default function Applications() {
     </section>
   );
 }
+
+ApplicationsInner.displayName = "Applications";
+
+export default React.memo(ApplicationsInner);

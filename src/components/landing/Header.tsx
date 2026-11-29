@@ -1,35 +1,69 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import DynamicExplorerButton from "@/components/landing/DynamicExplorerButton";
+import React, { useEffect, useRef, useState } from "react";
+import ExploreUniviaLink from "@/components/landing/DynamicExplorerButton";
 
-const navLinks = [
-  { href: "#fonctionnement", label: "Fonctionnement" },
-  { href: "#fonctions", label: "Fonctionnalités" },
-  { href: "#applications", label: "Applications" },
-  { href: "#hors-ligne", label: "Hors ligne" },
-  { href: "#faq", label: "FAQ" },
-];
+interface NavLink {
+  id: string;
+  href: string;
+  label: string;
+}
 
-export default function Header() {
+const navLinks: readonly NavLink[] = [
+  { id: "how-it-works", href: "#how-it-works", label: "Fonctionnement" },
+  { id: "features", href: "#features", label: "Fonctionnalités" },
+  { id: "applications", href: "#applications", label: "Applications" },
+  { id: "connectivity", href: "#connectivity", label: "Hors ligne" },
+  { id: "faq", href: "#faq", label: "FAQ" },
+] as const;
+
+function Header(): React.ReactElement {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<number>(0);
+  const didSetOverflowRef = useRef(false);
+
+  // Track active section for aria-current
+  useEffect(() => {
+    const sectionIds = ["home", ...navLinks.map((l) => l.href.slice(1))];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    didSetOverflowRef.current = true;
 
     const getFocusableItems = () =>
+      // Assumption: menu content is static (no dynamic additions/removals while open)
       Array.from(
         menuRef.current?.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled])',
         ) ?? [],
       );
 
-    const frame = window.requestAnimationFrame(() => {
+    frameRef.current = window.requestAnimationFrame(() => {
       getFocusableItems()[0]?.focus();
     });
 
@@ -67,10 +101,15 @@ export default function Header() {
     window.addEventListener("resize", handleResize);
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      if (frameRef.current) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
       document.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleResize);
-      document.body.style.overflow = previousOverflow;
+      if (didSetOverflowRef.current) {
+        document.body.style.overflow = previousOverflow;
+        didSetOverflowRef.current = false;
+      }
     };
   }, [isMenuOpen]);
 
@@ -79,7 +118,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#accueil" onClick={closeMenu} aria-label="UNIVIA, accueil">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="UNIVIA, accueil">
           <span className="brand-symbol" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
               <path
@@ -96,14 +135,18 @@ export default function Header() {
 
         <nav className="desktop-nav" aria-label="Navigation principale">
           {navLinks.map((link) => (
-            <a href={link.href} key={link.href}>
+            <a
+              href={link.href}
+              key={link.id}
+              aria-current={activeSection === link.id ? "page" : undefined}
+            >
               {link.label}
             </a>
           ))}
         </nav>
 
         <div className="header-action">
-          <DynamicExplorerButton />
+          <ExploreUniviaLink />
         </div>
 
         <button
@@ -133,14 +176,18 @@ export default function Header() {
         hidden={!isMenuOpen}
       >
         {navLinks.map((link) => (
-          <a href={link.href} key={link.href} onClick={closeMenu}>
+          <a href={link.href} key={link.id} onClick={closeMenu}>
             {link.label}
           </a>
         ))}
         <div className="mobile-menu-action" onClick={closeMenu}>
-          <DynamicExplorerButton />
+          <ExploreUniviaLink />
         </div>
       </nav>
     </header>
   );
 }
+
+Header.displayName = "Header";
+
+export default React.memo(Header);
