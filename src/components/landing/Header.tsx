@@ -2,28 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import DynamicExplorerButton from "@/components/landing/DynamicExplorerButton";
-import Link from "next/link";
 
 const navLinks = [
-  { href: "#comment-ca-marche", label: "Fonctionnement" },
-  { href: "#fonctionnalites", label: "Fonctionnalités" },
+  { href: "#fonctionnement", label: "Fonctionnement" },
+  { href: "#fonctions", label: "Fonctionnalités" },
   { href: "#applications", label: "Applications" },
-  { href: "#connectivite", label: "Hors ligne" },
+  { href: "#hors-ligne", label: "Hors ligne" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 12);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -31,19 +22,43 @@ export default function Header() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const firstFrame = window.requestAnimationFrame(() => {
-      mobileMenuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const getFocusableItems = () =>
+      Array.from(
+        menuRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])',
+        ) ?? [],
+      );
+
+    const frame = window.requestAnimationFrame(() => {
+      getFocusableItems()[0]?.focus();
     });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
         menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const items = getFocusableItems();
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
     const handleResize = () => {
-      if (window.matchMedia("(min-width: 768px)").matches) {
+      if (window.matchMedia("(min-width: 900px)").matches) {
         setIsMenuOpen(false);
       }
     };
@@ -52,7 +67,7 @@ export default function Header() {
     window.addEventListener("resize", handleResize);
 
     return () => {
-      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(frame);
       document.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleResize);
       document.body.style.overflow = previousOverflow;
@@ -62,90 +77,70 @@ export default function Header() {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className={`site-header fixed inset-x-0 top-0 z-50 ${isScrolled ? "is-scrolled" : ""}`}>
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-5 px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-2.5 text-primary"
-          aria-label="UNIVIA — Accueil"
-          onClick={closeMenu}
-        >
-          <span className="brand-mark text-ink-on-primary" aria-hidden="true">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+    <header className="site-header">
+      <div className="header-inner">
+        <a className="brand" href="#accueil" onClick={closeMenu} aria-label="UNIVIA, accueil">
+          <span className="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
               <path
-                d="m5 12.5 4.2 4.2L19.5 6.5"
+                d="M7 16.5 13 22l12-13"
                 stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
           </span>
-          <span className="text-[1.55rem] font-extrabold tracking-[-0.055em] text-primary">
-            UNIVIA
-          </span>
-        </Link>
+          <span className="brand-word">UNIVIA</span>
+        </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+        <nav className="desktop-nav" aria-label="Navigation principale">
           {navLinks.map((link) => (
-            <a className="nav-link" href={link.href} key={link.href}>
+            <a href={link.href} key={link.href}>
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex">
+        <div className="header-action">
           <DynamicExplorerButton />
         </div>
 
         <button
           ref={menuButtonRef}
+          className="menu-toggle"
           type="button"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink md:hidden"
-          onClick={() => setIsMenuOpen((open) => !open)}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          onClick={() => setIsMenuOpen((open) => !open)}
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             {isMenuOpen ? (
               <path d="m6 6 12 12M18 6 6 18" />
             ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" />
+              <path d="M3 7h18M3 12h18M3 17h18" />
             )}
           </svg>
         </button>
       </div>
 
-      <div
+      <nav
         id="mobile-menu"
-        ref={mobileMenuRef}
+        ref={menuRef}
+        className="mobile-menu"
+        aria-label="Navigation mobile"
         hidden={!isMenuOpen}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-white px-4 pb-5 pt-3 shadow-lg md:hidden"
-        aria-label="Menu mobile"
       >
-        <nav className="mx-auto flex max-w-7xl flex-col gap-1" aria-label="Navigation mobile">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-3 text-base font-semibold text-ink hover:bg-surface-soft"
-              onClick={closeMenu}
-            >
-              {link.label}
-            </a>
-          ))}
+        {navLinks.map((link) => (
+          <a href={link.href} key={link.href} onClick={closeMenu}>
+            {link.label}
+          </a>
+        ))}
+        <div className="mobile-menu-action" onClick={closeMenu}>
           <DynamicExplorerButton />
-        </nav>
-      </div>
+        </div>
+      </nav>
     </header>
   );
 }

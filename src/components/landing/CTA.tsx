@@ -1,27 +1,23 @@
 import DynamicExplorerButton from "@/components/landing/DynamicExplorerButton";
-import Link from "next/link";
 
 export default function CTA() {
   return (
-    <section id="decouvrir" className="section-space bg-bg" aria-labelledby="cta-title">
-      <div className="section-container">
-        <div className="cta-panel">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="section-kicker">UNIVIA</p>
-            <h2 id="cta-title" className="section-title">
-              Donnez plus de clarté au suivi des présences
-            </h2>
-            <p className="section-description">
-              Découvrez les outils de pointage, de consultation et de gestion
-              conçus pour accompagner les équipes de votre établissement.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <DynamicExplorerButton />
-              <Link href="#applications" className="action-button border border-white/40 bg-transparent text-white hover:bg-white/10">
-                Voir les applications
-              </Link>
-            </div>
-          </div>
+    <section id="decouvrir" className="cta-section">
+      <div className="cta-inner">
+        <div className="cta-orbit cta-orbit--one" aria-hidden="true" />
+        <div className="cta-orbit cta-orbit--two" aria-hidden="true" />
+        <p className="section-label section-label--light">Passez à l’étape suivante</p>
+        <h2>Découvrez une autre façon de suivre les présences.</h2>
+        <p>
+          Explorez les interfaces UNIVIA et voyez comment le pointage QR peut
+          s’intégrer au quotidien de votre établissement.
+        </p>
+        <div className="cta-actions">
+          <DynamicExplorerButton />
+          <a className="button button--on-dark" href="#fonctionnement">
+            Revoir le fonctionnement
+            <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 # UNIVIA — Landing page
 
-Site de présentation d’UNIVIA, une solution de pointage scolaire par carte QR et de suivi des présences.
+Site de présentation d’UNIVIA, solution de pointage scolaire par carte QR et de suivi des présences.
 
 ## Stack
 
@@ -10,39 +10,26 @@ Site de présentation d’UNIVIA, une solution de pointage scolaire par carte QR
 - Tailwind CSS 4
 - Turbopack
 
-## Prérequis
+## Prérequis et installation
 
-- Node.js 20.9 ou version ultérieure
-- npm
+Node.js 20.9 ou version ultérieure et npm sont requis.
 
-## Installation
+- Installer les dépendances : npm ci
+- Lancer le serveur local : npm run dev
+- Vérifier ESLint : npm run lint
+- Vérifier TypeScript : npx tsc --noEmit
+- Construire le site : npm run build
 
-```bash
-npm ci
-```
+Le site de développement est accessible sur http://localhost:3000.
 
-## Développement
-
-```bash
-npm run dev
-```
-
-Le site est disponible sur [http://localhost:3000](http://localhost:3000).
-
-## Vérifications
-
-```bash
-npm run lint
-npx tsc --noEmit
-npm run build
-```
+Le workflow GitHub Actions exécute lint, TypeScript et build à chaque push sur main et à l’ouverture d’une pull request vers main.
 
 ## Organisation
 
-```text
 src/
   app/
     globals.css
+    icon.svg
     layout.tsx
     page.tsx
   components/
@@ -50,6 +37,7 @@ src/
       Applications.tsx
       CTA.tsx
       Connectivity.tsx
+      DynamicExplorerButton.tsx
       FAQ.tsx
       Features.tsx
       Footer.tsx
@@ -58,12 +46,14 @@ src/
       HowItWorks.tsx
       Security.tsx
       TargetAudience.tsx
-      VideoSection.tsx
-public/
-```
 
-## Contenu
+## Principes de contenu
 
-La page est composée de sections consacrées au fonctionnement, aux fonctionnalités, aux applications, à la connectivité, à la sécurité et aux questions fréquentes.
+- Les maquettes de la page sont des illustrations et ne doivent pas être confondues avec des captures d’écran de données réelles.
+- Les outils de pointage et de suivi sont décrits séparément des modules de scolarité et de comptabilité, qui ne sont pas disponibles dans la version actuelle.
+- Ne pas annoncer de statistiques, d’établissements clients, de certifications ou de fonctionnalités qui n’ont pas été vérifiés.
+- Les démonstrations vidéo ne sont ajoutées que lorsqu’un média réel est disponible.
 
-Les éléments présentés comme illustrations d’interface ne représentent pas des données réelles. Les vidéos de démonstration ne sont pas encore présentes dans le dossier `public/`.
+## Déploiement
+
+Le projet utilise output: "export" dans next.config.ts pour produire un export statique dans out/. Le déploiement doit servir le contenu exporté sans dépendre d’un serveur Next.js à l’exécution.

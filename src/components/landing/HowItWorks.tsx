@@ -1,69 +1,52 @@
 const steps = [
   {
     number: "01",
-    title: "Une carte QR par élève",
+    title: "Distribuer les cartes QR",
     description:
-      "Chaque élève reçoit une carte avec un code QR associé à son profil dans le système. La carte sert de support d’identification au moment du pointage.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-7 w-7">
-        <rect x="2.5" y="4" width="19" height="16" rx="2" />
-        <path d="M6 8h5M6 12h12M6 16h8" />
-        <path d="M15.5 7.5h2v2h-2z" />
-      </svg>
-    ),
+      "Chaque élève dispose d’une carte associée à son profil. Le code sert de support d’identification lors du pointage.",
+    detail: "Une carte · Un profil",
   },
   {
     number: "02",
-    title: "Un scan au moment du cours",
+    title: "Scanner au bon moment",
     description:
-      "L’agent utilise le scanner pour lire le QR code. Le système retrouve le profil de l’élève et le contexte du cours afin de préparer l’enregistrement.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-7 w-7">
-        <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
-        <path d="M8 8h8v8H8zM10 10h4v4h-4z" />
-      </svg>
-    ),
+      "L’agent lit la carte depuis le scanner web ou l’application Android et sélectionne le contexte du pointage.",
+    detail: "Scanner web ou mobile",
   },
   {
     number: "03",
-    title: "Un suivi centralisé",
+    title: "Suivre les présences",
     description:
-      "La direction consulte les présences et les absences par classe, cours ou élève, puis prépare les listes et exports nécessaires au suivi de l’établissement.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-7 w-7">
-        <path d="m5 12 4 4L19 6" />
-        <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
-      </svg>
-    ),
+      "Les équipes consultent les informations enregistrées par élève, classe, cours ou période.",
+    detail: "Une vue centralisée",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="comment-ca-marche" className="section-space bg-bg" aria-labelledby="how-title">
-      <div className="section-container">
-        <header className="section-header">
-          <p className="section-kicker">Fonctionnement</p>
-          <h2 id="how-title" className="section-title">
-            Un processus clair, de la carte au suivi
-          </h2>
-          <p className="section-description">
-            Un parcours simple pour enregistrer les présences et rendre les
-            informations accessibles aux équipes de l’établissement.
+    <section id="fonctionnement" className="section section--white">
+      <div className="section-inner">
+        <div className="section-heading section-heading--split">
+          <div>
+            <p className="section-label">Le parcours</p>
+            <h2>Du scan à la visibilité, sans détour.</h2>
+          </div>
+          <p>
+            Un processus compréhensible pour les agents sur le terrain et les
+            responsables qui suivent l’activité de l’établissement.
           </p>
-        </header>
+        </div>
 
-        <div className="section-grid">
+        <div className="steps-grid">
           {steps.map((step) => (
-            <article key={step.number} className="surface-card card-content">
-              <div className="mb-5 flex items-center justify-between">
-                <span className="text-sm font-extrabold tracking-[0.12em] text-secondary">
-                  {step.number}
-                </span>
-                <span className="card-icon mb-0">{step.icon}</span>
+            <article className="step-card" key={step.number}>
+              <div className="step-card-top">
+                <span className="step-number">{step.number}</span>
+                <span className="step-line" aria-hidden="true" />
               </div>
-              <h3 className="card-title">{step.title}</h3>
-              <p className="card-description">{step.description}</p>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              <span className="step-detail">{step.detail}</span>
             </article>
           ))}
         </div>

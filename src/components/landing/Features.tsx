@@ -1,75 +1,74 @@
-const featureGroups = [
+const featureCards = [
   {
-    category: "Pointage intelligent",
-    features: [
-      { title: "Identification par QR", description: "Lecture des cartes élèves depuis le navigateur ou l’application mobile." },
-      { title: "Association au cours", description: "Prise en compte de la classe et du cours actif lors du pointage." },
-      { title: "Validation du pointage", description: "Confirmation du résultat avant son enregistrement définitif." },
-      { title: "Prévention des doublons", description: "Contrôle des scans répétés pour un même cours." },
-    ],
+    number: "01",
+    category: "POINTAGE",
+    title: "Identifier chaque élève simplement.",
+    description:
+      "La carte QR sert de lien entre l’élève et son profil. Le pointage s’effectue depuis les outils web ou mobiles prévus pour les agents.",
+    tags: ["Cartes individuelles", "Lecture QR", "Historique de scan"],
+    style: "feature-card--primary",
   },
   {
-    category: "Suivi des présences",
-    features: [
-      { title: "Vue par classe et cours", description: "Consultation des présents, absents et pointages enregistrés." },
-      { title: "Historique par élève", description: "Retrouver les informations de présence selon la période." },
-      { title: "Saisie et correction", description: "Gérer les ajustements selon les autorisations applicables." },
-      { title: "Exports et impression", description: "Préparer des listes de présence et d’absence." },
-    ],
+    number: "02",
+    category: "SUIVI",
+    title: "Retrouver les présences au bon niveau.",
+    description:
+      "Les informations sont organisées pour faciliter la consultation par élève, classe, cours et période.",
+    tags: ["Présences", "Absences", "Filtres"],
+    style: "feature-card--light",
   },
   {
-    category: "Gestion de l’établissement",
-    features: [
-      { title: "Élèves et classes", description: "Centraliser les profils, niveaux, classes et informations associées." },
-      { title: "Cours et enseignants", description: "Organiser les cours et les rattachements pédagogiques." },
-      { title: "Scolarité", description: "Consulter les frais, règlements et situations par élève." },
-      { title: "Comptabilité", description: "Suivre les recettes et dépenses enregistrées dans le système." },
-    ],
-  },
-  {
-    category: "Outils de pilotage",
-    features: [
-      { title: "Indicateurs de suivi", description: "Accéder à une vue d’ensemble des activités et présences." },
-      { title: "Cartes QR", description: "Générer et réimprimer les cartes élèves depuis l’espace de gestion." },
-      { title: "Filtres combinés", description: "Affiner les vues par date, classe, cours ou élève." },
-      { title: "Gestion des accès", description: "Adapter l’accès aux outils selon les rôles configurés." },
-    ],
+    number: "03",
+    category: "ORGANISATION",
+    title: "Donner à chaque équipe une vue claire.",
+    description:
+      "Les espaces de gestion rassemblent les informations utiles à l’organisation quotidienne et s’articulent autour des rôles configurés.",
+    tags: ["Établissement", "Équipes", "Accès par rôle"],
+    style: "feature-card--dark",
   },
 ];
 
 export default function Features() {
   return (
-    <section id="fonctionnalites" className="section-space bg-white" aria-labelledby="features-title">
-      <div className="section-container">
-        <header className="section-header">
-          <p className="section-kicker">Fonctionnalités</p>
-          <h2 id="features-title" className="section-title">
-            Les outils essentiels réunis au même endroit
-          </h2>
-          <p className="section-description">
-            Du pointage quotidien au suivi administratif, UNIVIA rassemble les
-            fonctions utiles à la gestion de l’établissement.
+    <section id="fonctions" className="section section--soft">
+      <div className="section-inner">
+        <div className="section-heading">
+          <p className="section-label">Ce que la plateforme apporte</p>
+          <h2>Moins de dispersion. Plus de visibilité.</h2>
+          <p>
+            UNIVIA met l’accent sur le parcours de présence et les informations
+            qui aident les équipes à suivre les activités de l’établissement.
           </p>
-        </header>
+        </div>
 
-        <div className="section-grid-four">
-          {featureGroups.map((group) => (
-            <article className="feature-group" key={group.category}>
-              <h3 className="feature-group-title">{group.category}</h3>
-              <ul className="feature-list">
-                {group.features.map((feature) => (
-                  <li key={feature.title}>
-                    <span className="feature-check" aria-hidden="true">✓</span>
-                    <div>
-                      <strong>{feature.title}</strong>
-                      <p>{feature.description}</p>
-                    </div>
-                  </li>
-                ))}
+        <div className="feature-grid">
+          {featureCards.map((feature) => (
+            <article className={"feature-card " + feature.style} key={feature.number}>
+              <div className="feature-card-top">
+                <span>{feature.category}</span>
+                <span>{feature.number}</span>
+              </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+              <ul>
+                {feature.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
             </article>
           ))}
         </div>
+
+        <aside className="roadmap-note">
+          <span className="roadmap-indicator" aria-hidden="true">+</span>
+          <div>
+            <strong>Des modules complémentaires sont en préparation.</strong>
+            <p>
+              Les espaces dédiés à la scolarité et à la comptabilité ne sont pas
+              encore disponibles dans la version actuelle. Ils ne sont donc pas
+              présentés ici comme des fonctionnalités livrées.
+            </p>
+          </div>
+          <span className="roadmap-status">En préparation</span>
+        </aside>
       </div>
     </section>
   );
