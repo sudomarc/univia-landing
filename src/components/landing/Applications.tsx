@@ -13,39 +13,50 @@ interface Application {
 
 const APPLICATIONS: readonly Application[] = [
   {
-    id: "web-dashboard",
+    id: "dashboard",
     number: "01",
     title: "Espace de gestion web",
     audience: "Direction et administration",
     description:
-      "Un espace pour organiser les informations de l’établissement et consulter les données de présence.",
-    features: ["Vue d’ensemble", "Élèves, classes et cours", "Consultation des présences"],
+      "Un espace centralisé pour organiser les informations de l'établissement, visualiser les données académiques et consulter les activités.",
+    features: ["Vue d'ensemble", "Élèves, classes et cours", "Consultation des présences", "Tableaux de bord"],
     visual: "app-visual--dashboard",
     symbol: "▦",
   },
   {
-    id: "pwa-scanner",
+    id: "finance",
     number: "02",
+    title: "Module financier",
+    audience: "Équipe finance",
+    description:
+      "Gestion des frais de scolarité, des règlements, des soldes et des historiques de paiement. Exports et suivi des engagements financiers.",
+    features: ["Frais et règlements", "Soldes et historiques", "Exports comptables", "Partiels ou complets"],
+    visual: "app-visual--finance",
+    symbol: "₡",
+  },
+  {
+    id: "pwa-scanner",
+    number: "03",
     title: "Scanner PWA",
     audience: "Agents de pointage",
     description:
-      "Une interface accessible depuis un navigateur compatible, utilisable sur les appareils disposant d’une caméra.",
+      "Une interface accessible depuis un navigateur compatible, utilisable sur les appareils disposant d'une caméra. Lecture des cartes QR et parcours de scan.",
     features: ["Lecture des cartes QR", "Parcours de scan", "État des pointages"],
     visual: "app-visual--scanner",
     symbol: "⌗",
   },
   {
     id: "android-app",
-    number: "03",
+    number: "04",
     title: "Application Android",
     audience: "Équipes mobiles",
     description:
-      "Une application dédiée au pointage sur téléphone Android, complémentaire aux outils web.",
+      "Une application dédiée au pointage sur téléphone Android, complémentaire aux outils web. Scan avec la caméra, interface mobile, synchronisation.",
     features: ["Scan avec la caméra", "Interface mobile", "Synchronisation"],
     visual: "app-visual--mobile",
     symbol: "▯",
   },
-];
+] as const;
 
 function ApplicationsInner(): React.ReactElement {
   return (
@@ -57,7 +68,7 @@ function ApplicationsInner(): React.ReactElement {
             <h2 id="applications-heading">Les bons outils, au bon endroit.</h2>
           </div>
           <p>
-            Chaque interface accompagne un moment précis du parcours : gérer,
+            Chaque interface accompagne un moment précis du parcours : gérer, financer,
             scanner ou consulter depuis un appareil adapté.
           </p>
         </div>
@@ -100,8 +111,8 @@ function ApplicationsInner(): React.ReactElement {
         </div>
 
         <p className="application-footnote">
-          Les représentations graphiques sont illustratives et ne constituent
-          pas des captures d’écran de l’application en production.
+          Les representations graphiques sont illustratives et ne constituent pas
+&apos; capture d&apos;ecran de l&apos;application en production.
         </p>
       </div>
     </section>

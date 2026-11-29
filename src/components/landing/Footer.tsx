@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 
 interface FooterLink {
@@ -20,9 +22,8 @@ const footerGroups: readonly FooterGroup[] = [
     ],
   },
   {
-    title: "Informations",
+    title: "Ressources",
     links: [
-      { href: "#connectivity", label: "Mode hors ligne" },
       { href: "#security", label: "Sécurité et accès" },
       { href: "#faq", label: "Questions fréquentes" },
     ],
@@ -40,7 +41,7 @@ function FooterInner(): React.ReactElement {
             <a
               className="footer-logo"
               href="#home"
-              aria-label="UNIVIA, retour à l’accueil"
+              aria-label="UNIVIA, retour à l'accueil"
             >
               <span className="footer-logo-mark" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none">
@@ -57,19 +58,8 @@ function FooterInner(): React.ReactElement {
             </a>
 
             <p className="footer-tagline">
-              Le pointage par carte QR et le suivi des présences scolaires,
-              réunis dans un espace clair.
+              Gestion universitaire centralisée : présence, finances, académique.
             </p>
-
-            <a
-              className="footer-app-link"
-              href={APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ouvrir UNIVIA
-              <span aria-hidden="true">↗</span>
-            </a>
           </div>
 
           <div className="footer-navigation">
