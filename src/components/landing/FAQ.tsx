@@ -1,42 +1,90 @@
-import React from "react";
+"use client";
 
-interface FAQItem {
-  id: string;
-  question: string;
-  answer: string;
-}
+import { useState } from "react";
+import styles from "./FAQ.module.css";
 
-const faqs: readonly FAQItem[] = [
-  { id: "purpose", question: "A quoi sert UNIVIA ?", answer: "UNIVIA accompagne les etablissements dans la gestion academique administrative et financiere. La plateforme centralise le suivi des etudiants la gestion des formations des frais et des presences par carte QR." },
-  { id: "how-qr", question: "Comment fonctionne le pointage par QR code ?", answer: "Chaque carte est associee a un profil. L'agent lit le code depuis le scanner web ou l'application mobile puis le systeme prepare le pointage dans le contexte prevu." },
-  { id: "interfaces", question: "Quelles interfaces sont proposees ?", answer: "La solution comprend un espace de gestion web un scanner PWA accessible depuis un navigateur compatible et une application mobile Android pour le pointage." },
-  { id: "offline", question: "Que se passe t il quand la connexion Internet est interrompue ?", answer: "Le parcours hors ligne peut conserver les pointages en attente sur l'appareil. Ils sont transmis quand le reseau revient ils ne doivent pas etre considers comme confirmes avant la reponse du serveur." },
-  { id: "modules", question: "Les modules de scolarite et de comptabilite sont disponibles ?", answer: "Non. Ces espaces sont encore en preparation dans la version actuelle Leur presence dans l'interface ne signifie pas que les fonctionnalites sont ouvertes ou utilisables." },
-  { id: "access", question: "Qui peut acceder aux informations ?", answer: "Les accès sont organisés selon les rôles et les autorisations configurés pour l'etablissement. Les opérations sensibles doivent être contrôlées côté serveur." },
-  { id: "safety", question: "La plateforme stocke t elle des données personnelles ?", answer: "UNIVIA conserve les informations nécessaires au suivi scolaire et administratif dans le respect des protocoles de protection des données. Les accès sont cloisonnés par rôle." },
-] as const;
+const faqs = [
+  {
+    question: "À quoi sert UNIVIA ?",
+    answer:
+      "UNIVIA est un outil destiné aux établissements d’enseignement pour organiser les dossiers étudiants, le pointage QR et la consultation des présences. Le MVP pilote n’est pas un ERP universitaire complet.",
+  },
+  {
+    question: "Comment fonctionne le pointage QR ?",
+    answer:
+      "Un agent autorisé scanne une carte associée à un dossier étudiant. Le serveur vérifie le contexte de l’établissement, le dossier, le cours et les doublons. Un QR code identifie un dossier ; il ne constitue pas une preuve d’identité physique.",
+  },
+  {
+    question: "Le pointage hors ligne est-il disponible ?",
+    answer:
+      "Le scanner dispose d’une file locale et affiche un état d’attente lorsqu’il ne peut pas obtenir de confirmation serveur. La liaison des éléments hors ligne à leur compte et établissement d’origine ainsi que les scénarios de changement de compte restent à finaliser. Un scan en attente ne doit jamais être présenté comme une présence validée.",
+  },
+  {
+    question: "Qui peut accéder aux données d’un établissement ?",
+    answer:
+      "L’accès scolaire repose sur un compte authentifié, un membership actif dans l’établissement et les permissions associées. Les comptes plateforme et scolaires sont séparés. Les droits précis dépendent de la version et du périmètre validés.",
+  },
+  {
+    question: "Quels modules sont couverts par le pilote ?",
+    answer:
+      "Le cadrage initial vise le socle établissement, les dossiers étudiants, les référentiels utiles, le pointage QR et les rapports essentiels. Les admissions complètes, les portails étudiants/parents, les évaluations LMD avancées, la comptabilité générale et la paie avancée sont post-MVP ou hors périmètre initial.",
+  },
+  {
+    question: "Peut-on demander une démonstration depuis ce site ?",
+    answer:
+      "Pas pour le moment. Aucun formulaire de démonstration ni accès public à un tenant de test n’est proposé sur ce site. Le tenant de démonstration existant doit être audité avant tout usage ; aucun identifiant de démonstration n’est publié.",
+  },
+  {
+    question: "UNIVIA est-il certifié conforme ou audité en sécurité ?",
+    answer:
+      "Aucune certification juridique ou attestation indépendante de sécurité n’est revendiquée ici. Les contrôles de code, les migrations, les permissions et les paramètres réellement déployés doivent être vérifiés avant un pilote sur des données réelles.",
+  },
+  {
+    question: "L’application mobile est-elle prête pour tous les rôles ?",
+    answer:
+      "Le client mobile est centré sur le pointage. Il ne constitue pas un portail mobile complet pour la direction, les enseignants, les étudiants ou les parents. Les parcours mobile et la synchronisation hors ligne restent soumis à des tests et validations.",
+  },
+];
 
-function FAQInner(): React.ReactElement {
+export default function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const toggle = (index: number) => {
+    setOpenIndex((prev) => (prev === index ? null : index));
+  };
+
   return (
-    <section id="faq" className="section section--soft">
-      <div className="section-inner faq-layout">
-        <div className="faq-intro">
-          <p className="section-label">Questions frequentes</p>
-          <h2>Les reponses essentielles, sans detour.</h2>
-          <p>
-            Vous souhaitez comprendre le fonctionnement de la plateforme avant
-            de l&amp;apos;explorer ? Voici les points a connaître.
+    <section id="faq" className={styles.section} aria-labelledby="faq-title">
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>Questions fréquentes</p>
+          <h2 id="faq-title" className={styles.title}>
+            FAQ
+          </h2>
+          <p className={styles.subtitle}>
+            Les réponses aux questions les plus courantes sur UNIVIA.
           </p>
-        </div>
+        </header>
 
-        <div className="faq-list">
+        <div className={styles.accordion}>
           {faqs.map((faq, index) => (
-            <details className="faq-item" key={faq.id} open={index === 0}>
-              <summary>
-                <span>{faq.question}</span>
-                <span className="faq-icon" aria-hidden="true">+</span>
+            <details
+              key={index}
+              className={styles.accordionItem}
+              open={openIndex === index}
+              onToggle={() => toggle(index)}
+            >
+              <summary className={styles.accordionSummary}>
+                <span className={styles.accordionQuestion}>{faq.question}</span>
+                <span className={styles.accordionIcon} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
               </summary>
-              <p>{faq.answer}</p>
+              <div className={styles.accordionContent}>
+                <p className={styles.accordionAnswer}>{faq.answer}</p>
+              </div>
             </details>
           ))}
         </div>
@@ -44,7 +92,3 @@ function FAQInner(): React.ReactElement {
     </section>
   );
 }
-
-FAQInner.displayName = "FAQ";
-
-export default React.memo(FAQInner);
