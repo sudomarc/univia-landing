@@ -26,6 +26,49 @@
   --radius-lg: 24px;
   --radius-xl: 32px;
   --content: 1160px;
+
+  /* Compatibility tokens used by the landing page CSS Modules. */
+  --vc-bg: var(--page);
+  --vc-surface: var(--surface);
+  --vc-surface-soft: var(--surface-soft);
+  --vc-ink: var(--ink);
+  --vc-ink-soft: var(--muted);
+  --vc-ink-faint: #8292a3;
+  --vc-ink-on-primary: #ffffff;
+  --vc-primary: var(--blue);
+  --vc-primary-hover: var(--blue-dark);
+  --vc-primary-soft: var(--blue-soft);
+  --vc-secondary-soft: var(--teal-soft);
+  --vc-line: var(--line);
+  --vc-line-soft: var(--line-strong);
+  --vc-success: var(--teal);
+  --vc-success-bg: var(--teal-soft);
+  --vc-success-ink: #126c60;
+  --vc-danger: #b54747;
+  --vc-warn: #d79535;
+  --vc-warn-bg: var(--amber-soft);
+  --vc-warn-ink: #76521d;
+  --vc-scan-bg: #101a26;
+  --vc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --vc-type-xs: 0.75rem;
+  --vc-type-sm: 0.875rem;
+  --vc-type-base: 1rem;
+  --vc-type-lg: 1.125rem;
+  --vc-type-xl: 1.25rem;
+  --vc-weight-semibold: 650;
+  --vc-weight-bold: 800;
+  --vc-space-xs: 4px;
+  --vc-space-sm: 8px;
+  --vc-space-md: 16px;
+  --vc-space-lg: 24px;
+  --vc-space-xl: 32px;
+  --vc-space-2xl: 64px;
+  --vc-radius-sm: var(--radius-sm);
+  --vc-radius: var(--radius-md);
+  --vc-radius-lg: var(--radius-lg);
+  --vc-touch: 44px;
+  --vc-shadow: var(--shadow-card);
+  --vc-shadow-lg: var(--shadow-float);
 }
 
 *,
