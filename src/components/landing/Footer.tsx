@@ -1,93 +1,85 @@
-"use client";
+import Link from "next/link";
+import styles from "./Footer.module.css";
 
-import React from "react";
+const currentYear = new Date().getFullYear();
 
-interface FooterLink {
-  href: string;
-  label: string;
-}
-
-interface FooterGroup {
-  title: string;
-  links: readonly FooterLink[];
-}
-
-const footerGroups: readonly FooterGroup[] = [
-  {
-    title: "Découvrir",
-    links: [
-      { href: "#how-it-works", label: "Fonctionnement" },
-      { href: "#features", label: "Fonctionnalités" },
-      { href: "#applications", label: "Applications" },
-    ],
-  },
-  {
-    title: "Ressources",
-    links: [
-      { href: "#security", label: "Sécurité et accès" },
-      { href: "#faq", label: "Questions fréquentes" },
-    ],
-  },
-] as const;
-
-function FooterInner(): React.ReactElement {
+export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-inner">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <a
-              className="footer-logo"
-              href="#home"
-              aria-label="UNIVIA, retour à l'accueil"
-            >
-              <span className="footer-logo-mark" aria-hidden="true">
-                <svg viewBox="0 0 32 32" fill="none">
-                  <path
-                    d="M7 16.5 13 22l12-13"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              <span className="footer-logo-name">UNIVIA</span>
-            </a>
-
-            <p className="footer-tagline">
-              Gestion universitaire centralisée : présence, finances, académique.
+    <footer className={styles.footer} role="contentinfo">
+      <div className={styles.container}>
+        <div className={styles.grid}>
+          <div className={styles.brand}>
+            <Link href="/" className={styles.logo} aria-label="UNIVIA - Accueil">
+              <svg
+                className={styles.logoIcon}
+                viewBox="0 0 32 32"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect width="32" height="32" rx="8" fill="currentColor" />
+                <path
+                  d="M8 16L14 22L24 10"
+                  stroke="white"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className={styles.logoText}>UNIVIA</span>
+            </Link>
+            <p className={styles.tagline}>
+              Outil de suivi des présences et de gestion opérationnelle pour les établissements d’enseignement.
+            </p>
+            <p className={styles.location}>
+              Conakry, Guinée
             </p>
           </div>
 
-          <div className="footer-navigation">
-            {footerGroups.map((group) => (
-              <nav className="footer-navigation-group" key={group.title}>
-                <h2>{group.title}</h2>
-                <ul>
-                  {group.links.map((link) => (
-                    <li key={`${group.title}-${link.href}`}>
-                      <a href={link.href}>{link.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
+          <nav className={styles.navSection} aria-labelledby="footer-nav-title">
+            <h3 id="footer-nav-title" className={styles.navTitle}>
+              Navigation
+            </h3>
+            <ul className={styles.navList}>
+              <li><Link href="#accueil" className={styles.navLink}>Accueil</Link></li>
+              <li><Link href="#fonctionnalites" className={styles.navLink}>Fonctionnalités</Link></li>
+              <li><Link href="#comment-ca-marche" className={styles.navLink}>Comment ça marche</Link></li>
+              <li><Link href="#faq" className={styles.navLink}>FAQ</Link></li>
+            </ul>
+          </nav>
+
+          <nav className={styles.navSection} aria-labelledby="footer-access-title">
+            <h3 id="footer-access-title" className={styles.navTitle}>
+              Accès
+            </h3>
+            <ul className={styles.navList}>
+              <li><Link href="https://univiaschool.vercel.app/login" className={styles.navLink}>Connexion des utilisateurs autorisés</Link></li>
+            </ul>
+          </nav>
+
+          <div className={styles.contact}>
+            <h3 className={styles.navTitle}>
+              Marché initial
+            </h3>
+            <address className={styles.address}>
+              <p className={styles.contactItem}>
+                <span className={styles.contactLabel}>Guinée</span>
+              </p>
+              <p className={styles.contactItem}>
+                <span className={styles.contactLabel}>Prospection prioritaire : Conakry</span>
+              </p>
+            </address>
           </div>
         </div>
 
-        <div className="footer-bottom">
-          <small>© UNIVIA. Tous droits réservés.</small>
-          <a href="#home" aria-label="Retour en haut de la page">
-            Retour en haut
-            <span aria-hidden="true">↑</span>
-          </a>
+        <div className={styles.bottom}>
+          <p className={styles.copyright}>
+            &copy; {currentYear} UNIVIA. Tous droits réservés.
+          </p>
+          <p className={styles.legal}>
+            Périmètre pilote à valider — Guinée
+          </p>
         </div>
       </div>
     </footer>
   );
 }
-
-FooterInner.displayName = "Footer";
-
-export default React.memo(FooterInner);
