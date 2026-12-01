@@ -84,23 +84,11 @@ jobs:
           dangerous-clean-slate: false
           log-level: minimal
 
-      - name: Verify published HTTP endpoints
+      - name: Deployment summary and browser verification notice
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
-          set -euo pipefail
-
-          for path in / /robots.txt /sitemap.xml; do
-            echo "Checking https://univia.page.gd${path}"
-            curl \
-              --fail \
-              --silent \
-              --show-error \
-              --location \
-              --retry 5 \
-              --retry-all-errors \
-              --retry-delay 5 \
-              --max-time 30 \
-              "https://univia.page.gd${path}" \
-              --output /dev/null
-          done
+          echo "FTP synchronization completed successfully."
+          echo "InfinityFree may block automated HTTP clients such as curl."
+          echo "Open https://univia.page.gd/ in a normal browser to verify the published page."
+          echo "Also check https://univia.page.gd/robots.txt and https://univia.page.gd/sitemap.xml."
