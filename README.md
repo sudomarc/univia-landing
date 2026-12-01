@@ -26,12 +26,15 @@ Le workflow GitHub Actions exécute lint, TypeScript et build à chaque push sur
 
 ## Organisation
 
+```
 src/
   app/
     globals.css
     icon.svg
     layout.tsx
     page.tsx
+    robots.ts
+    sitemap.ts
   components/
     landing/
       Applications.tsx
@@ -46,6 +49,7 @@ src/
       HowItWorks.tsx
       Security.tsx
       TargetAudience.tsx
+```
 
 ## Principes de contenu
 
@@ -54,6 +58,26 @@ src/
 - Ne pas annoncer de statistiques, d’établissements clients, de certifications ou de fonctionnalités qui n’ont pas été vérifiés.
 - Les démonstrations vidéo ne sont ajoutées que lorsqu’un média réel est disponible.
 
+## SEO et domaine public
+
+Le domaine canonique de la landing page est `https://univia.page.gd/`.
+
+- Les métadonnées globales définissent le canonical, Open Graph, Twitter et les données structurées `Organization` / `WebSite`.
+- `src/app/sitemap.ts` génère le sitemap de la seule page publique existante.
+- `src/app/robots.ts` autorise l’indexation de cette page et référence le sitemap.
+- Ne pas ajouter au sitemap les espaces authentifiés, les API, les routes privées ou le scanner PWA.
+- Toute modification du domaine doit être répercutée dans les métadonnées, le sitemap et les données structurées.
+
 ## Déploiement
 
-Le projet utilise output: "export" dans next.config.ts pour produire un export statique dans out/. Le déploiement doit servir le contenu exporté sans dépendre d’un serveur Next.js à l’exécution.
+Le projet utilise `output: "export"` dans `next.config.ts` pour produire un export statique dans `out/`. Le déploiement doit servir le contenu exporté sans dépendre d’un serveur Next.js à l’exécution.
+
+Après `npm run build`, publier le contenu de `out/` à la racine documentaire du domaine configuré pour `univia.page.gd`. Ne pas téléverser le dossier `out` lui-même comme sous-répertoire si le domaine doit afficher le site à sa racine.
+
+Après publication, vérifier au minimum :
+
+- `https://univia.page.gd/`
+- `https://univia.page.gd/robots.txt`
+- `https://univia.page.gd/sitemap.xml`
+
+Le déploiement du domaine et la validation des réponses HTTP doivent être réalisés depuis le compte d’hébergement qui gère `univia.page.gd`. Aucun identifiant d’hébergement n’est stocké dans le dépôt.
