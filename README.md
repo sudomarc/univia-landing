@@ -92,10 +92,12 @@ Le port est configuré à `21` et le protocole à `ftp` dans le workflow. Le sec
 - Un push sur `main` lance les contrôles, puis le déploiement FTP si lint, TypeScript et build réussissent.
 - Une pull request vers `main` lance uniquement les contrôles ; aucun secret FTP n’est utilisé et aucun transfert n’est effectué.
 - Un lancement manuel est disponible dans Actions → Validate and deploy static site ; sélectionner la branche `main`.
-- Le workflow vérifie ensuite les réponses HTTP de `/`, `/robots.txt` et `/sitemap.xml`.
+- Après le transfert, le workflow confirme la fin de la synchronisation FTP et affiche les URL à vérifier dans un navigateur : `/`, `/robots.txt` et `/sitemap.xml`.
+
+**Important — vérification HTTP manuelle :** le contrôle `curl` a été retiré du workflow car la protection anti-bot d’InfinityFree peut bloquer les clients HTTP automatisés qui ne se comportent pas comme un navigateur. Le forum officiel InfinityFree documente ce cas et associe ce type de blocage à une erreur cURL 56 / SSL. Un échec de cette sonde automatisée ne signifie donc pas que le transfert FTP a échoué. Vérifier les pages dans un navigateur normal après publication.
 
 L’action FTP utilise une synchronisation incrémentale et `dangerous-clean-slate: false` : elle n’efface pas arbitrairement l’ensemble du répertoire distant. Vérifier tout de même le répertoire cible avant le premier lancement.
 
 Le guide InfinityFree recommande le transfert FTP et précise que le chemin doit correspondre au répertoire documentaire du domaine : [How to upload files with FTP](https://forum.infinityfree.com/t/how-to-upload-files-with-ftp/49306).
 
-Aucun identifiant d’hébergement n’est stocké dans le dépôt. Après publication, vérifier également manuellement le site sur [https://univia.page.gd/](https://univia.page.gd/).
+Aucun identifiant d’hébergement n’est stocké dans le dépôt. Après publication, ouvrir [https://univia.page.gd/](https://univia.page.gd/) dans un navigateur pour confirmer l’affichage du site.
