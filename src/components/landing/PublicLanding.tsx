@@ -25,8 +25,9 @@ export default function PublicLanding() {
           }),
         }}
       />
+      <a className="skip-link" href="#main-content">Aller au contenu principal</a>
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Features />
         <HowItWorks />

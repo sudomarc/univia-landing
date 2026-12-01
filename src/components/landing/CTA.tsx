@@ -9,17 +9,17 @@ export default function CTA() {
           <div className={styles.textContent}>
             <p className={styles.eyebrow}>Accès et prochaines étapes</p>
             <h2 id="cta-title" className={styles.title}>
-              Un périmètre pilote centré sur les opérations essentielles
+              Accédez à votre espace UNIVIA
             </h2>
             <p className={styles.subtitle}>
-              Le périmètre fonctionnel et l’état de préparation sont à confirmer avant
-              toute utilisation par un nouvel établissement. Aucun formulaire de
-              démonstration ni contact commercial vérifié n’est configuré sur ce site.
+              UNIVIA accompagne le pointage par carte QR et la consultation des présences.
+              L’accès est réservé aux utilisateurs autorisés et dépend des droits attribués
+              par leur établissement.
             </p>
           </div>
           <div className={styles.actions}>
             <Link href="https://univiaschool.vercel.app/login" className={`${styles.btn} ${styles.btnPrimary}`}>
-              Connexion des utilisateurs autorisés
+              Accéder à mon espace
             </Link>
             <Link href="#fonctionnalites" className={`${styles.btn} ${styles.btnSecondary}`}>
               Explorer les fonctionnalités

@@ -2,7 +2,7 @@ import styles from "./Features.module.css";
 
 const featureGroups = [
   {
-    category: "Présences et pointage QR",
+    category: "Pointage par carte QR",
     features: [
       { title: "Cartes QR", description: "Un identifiant QR associé à un dossier étudiant. Le QR facilite le pointage, mais ne remplace pas une vérification d’identité." },
       { title: "Contexte du cours", description: "Le scanner utilise le contexte de l’établissement et les cours disponibles pour la classe." },
@@ -11,7 +11,7 @@ const featureGroups = [
     ],
   },
   {
-    category: "Suivi opérationnel",
+    category: "Suivi des présences",
     features: [
       { title: "Gestion des dossiers", description: "Les espaces établissement proposent la consultation et certaines opérations sur les étudiants, les classes et les cours." },
       { title: "Consultation des présences", description: "Les vues disponibles permettent de consulter des présences selon le périmètre et les autorisations du compte." },
@@ -40,7 +40,7 @@ export default function Features() {
             Ce que UNIVIA fait pour votre établissement
           </h2>
           <p className={styles.subtitle}>
-            Des outils concrets pour le pointage, le suivi, la gestion académique et financière.
+            Le nécessaire pour identifier les dossiers, confirmer les pointages et consulter les présences dans le périmètre du pilote.
           </p>
         </header>
 

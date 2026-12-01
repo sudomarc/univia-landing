@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import styles from "./FAQ.module.css";
 
 const faqs = [
@@ -47,12 +44,6 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggle = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
   return (
     <section id="faq" className={styles.section} aria-labelledby="faq-title">
       <div className={styles.container}>
@@ -71,8 +62,6 @@ export default function FAQ() {
             <details
               key={index}
               className={styles.accordionItem}
-              open={openIndex === index}
-              onToggle={() => toggle(index)}
             >
               <summary className={styles.accordionSummary}>
                 <span className={styles.accordionQuestion}>{faq.question}</span>

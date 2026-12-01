@@ -11,18 +11,22 @@ export default function Hero() {
 
       <div className={styles.container}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Outil de suivi des présences pour les établissements d’enseignement</p>
+          <p className={styles.eyebrow}>Pointage QR et suivi des présences</p>
           <h1 id="hero-title" className={styles.title}>
-            Le suivi des présences, dans un cadre pensé pour votre établissement.
+            Le suivi des présences, avec une vision claire de chaque pointage.
           </h1>
           <p className={styles.subtitle}>
-            UNIVIA réunit le pointage QR, le suivi des présences et des outils de gestion
-            autour du dossier de l’établissement. Le périmètre du pilote est
-            volontairement limité aux opérations essentielles.
+            UNIVIA associe les cartes QR au contexte des cours et au suivi des présences.
+            Chaque pointage doit être confirmé par le serveur avant d’être comptabilisé.
           </p>
+          <ul className={styles.proofPoints} aria-label="Principes du pointage UNIVIA">
+            <li>Cartes QR liées aux dossiers étudiants</li>
+            <li>Vérification du contexte de cours</li>
+            <li>Confirmation côté serveur</li>
+          </ul>
           <div className={styles.actions}>
-            <Link href="#fonctionnalites" className={`${styles.btn} ${styles.btnPrimary}`}>
-              Découvrir UNIVIA
+            <Link href="#comment-ca-marche" className={`${styles.btn} ${styles.btnPrimary}`}>
+              Voir le fonctionnement
             </Link>
             <Link href="https://univiaschool.vercel.app/login" className={`${styles.btn} ${styles.btnSecondary}`}>
               Accéder à mon espace
@@ -31,7 +35,7 @@ export default function Hero() {
         </div>
 
         <div className={styles.visual} aria-hidden="true">
-          <div style={{ position: "absolute", zIndex: 2, top: 8, left: 8, padding: "4px 8px", borderRadius: 6, background: "rgba(255,255,255,.92)", color: "#45556b", fontSize: 10, fontWeight: 700, letterSpacing: ".04em" }}>APERÇU ILLUSTRATIF · DONNÉES FICTIVES</div>
+          <div className={styles.previewDisclaimer}>APERÇU ILLUSTRATIF · DONNÉES FICTIVES</div>
           <div className={styles.deviceFrame}>
             <div className={styles.deviceHeader}>
               <div className={styles.dots}>

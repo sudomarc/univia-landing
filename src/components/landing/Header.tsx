@@ -18,11 +18,17 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
@@ -31,7 +37,6 @@ export default function Header() {
   return (
     <header
       className={`${styles.header} ${isScrolled ? styles.scrolled : ""} ${isMenuOpen ? styles.menuOpen : ""}`}
-      role="banner"
     >
       <div className={styles.container}>
         <Link href="/" className={styles.logo} aria-label="UNIVIA - Accueil">
@@ -53,7 +58,7 @@ export default function Header() {
           <span className={styles.logoText}>UNIVIA</span>
         </Link>
 
-        <nav className={styles.nav} role="navigation" aria-label="Navigation principale">
+        <nav className={styles.nav} aria-label="Navigation principale">
           <ul className={styles.navList}>
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -72,13 +77,6 @@ export default function Header() {
         <div className={styles.actions}>
           <Link
             href="https://univiaschool.vercel.app/login"
-            className={`${styles.btn} ${styles.btnSecondary}`}
-            onClick={closeMenu}
-          >
-            Connexion
-          </Link>
-          <Link
-            href="https://univiaschool.vercel.app/login"
             className={`${styles.btn} ${styles.btnPrimary}`}
             onClick={closeMenu}
           >
@@ -92,6 +90,7 @@ export default function Header() {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          type="button"
         >
           <span className={styles.hamburger} aria-hidden="true">
             <span className={`${styles.bar} ${isMenuOpen ? styles.barOpen1 : ""}`} />
@@ -101,7 +100,7 @@ export default function Header() {
         </button>
       </div>
 
-      <div id="mobile-menu" className={styles.mobileMenu} role="navigation" aria-label="Menu mobile">
+      <nav id="mobile-menu" className={styles.mobileMenu} aria-label="Menu mobile" aria-hidden={!isMenuOpen}>
         <ul className={styles.mobileNavList}>
           {navLinks.map((link) => (
             <li key={link.href}>
@@ -111,15 +110,12 @@ export default function Header() {
             </li>
           ))}
           <li className={styles.mobileActions}>
-            <Link href="https://univiaschool.vercel.app/login" className={`${styles.btn} ${styles.btnSecondary} ${styles.mobileBtn}`} onClick={closeMenu}>
-              Connexion
-            </Link>
             <Link href="https://univiaschool.vercel.app/login" className={`${styles.btn} ${styles.btnPrimary} ${styles.mobileBtn}`} onClick={closeMenu}>
               Accéder à mon espace
             </Link>
           </li>
         </ul>
-      </div>
+      </nav>
     </header>
   );
 }
