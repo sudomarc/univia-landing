@@ -30,8 +30,6 @@ const footerGroups: readonly FooterGroup[] = [
   },
 ] as const;
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://univiaschool.vercel.app";
-
 function FooterInner(): React.ReactElement {
   return (
     <footer className="site-footer">
