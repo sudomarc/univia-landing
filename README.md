@@ -66,7 +66,7 @@ Le domaine canonique de la landing page est `https://univia.page.gd/`.
 - `src/app/sitemap.ts` génère le sitemap de la seule page publique existante.
 - `src/app/robots.ts` autorise l’indexation de cette page et référence le sitemap.
 - Ne pas ajouter au sitemap les espaces authentifiés, les API, les routes privées ou le scanner PWA.
-- Toute modification du domaine doit être répercutée dans les métadonnées, le sitemap et les données structurées.
+- Toute modification du domaine doit être répercutée dans les métadonnées (`src/app/layout.tsx`), le sitemap (`src/app/sitemap.ts`), les règles robots (`src/app/robots.ts`) et les données structurées.
 
 ## Déploiement
 

@@ -24,7 +24,7 @@ function HowItWorksInner(): React.ReactElement {
 
         <p>
           Un processus structuré pour les equipes administratives, la direction qui suit
-          l activite de l'etablissement.
+          l’activité de l’établissement.
         </p>
 
         <div className="steps-grid">

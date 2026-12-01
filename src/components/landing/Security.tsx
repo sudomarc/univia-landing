@@ -40,7 +40,7 @@ function SecurityInner(): React.ReactElement {
           ))}
           <p className="security-disclaimer">
             La securite effective depends de la configuration, des controles
-            cote serveur et de la maintenance de l'environnement deploye.
+            cote serveur et de la maintenance de l&apos;environnement déployé.
           </p>
         </div>
       </div>
