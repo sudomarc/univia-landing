@@ -1,175 +1,162 @@
-import React from "react";
-import ExploreUniviaLink from "@/components/landing/DynamicExplorerButton";
+import Link from "next/link";
+import styles from "./Hero.module.css";
 
-function HeroInner(): React.ReactElement {
+export default function Hero() {
   return (
-    <section id="home" className="hero">
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="hero-inner">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            Gestion des établissements
-          </p>
-          <h1>
-            Pilotez votre établissement universitaire depuis une seule plateforme.
+    <section id="accueil" className={styles.hero} aria-labelledby="hero-title">
+      <div className={styles.background} aria-hidden="true">
+        <div className={styles.blob1} />
+        <div className={styles.blob2} />
+      </div>
+
+      <div className={styles.container}>
+        <div className={styles.content}>
+          <p className={styles.eyebrow}>Outil de suivi des présences pour les établissements d’enseignement</p>
+          <h1 id="hero-title" className={styles.title}>
+            Le suivi des présences, dans un cadre pensé pour votre établissement.
           </h1>
-          <p className="hero-description">
-            UNIVIA centralise les opérations académiques, administratives et financières
-            essentielles de votre établissement, tout en simplifiant le suivi des étudiants
-            et des activités universitaires.
+          <p className={styles.subtitle}>
+            UNIVIA réunit le pointage QR, le suivi des présences et des outils de gestion
+            autour du dossier de l’établissement. Le périmètre du pilote est
+            volontairement limité aux opérations essentielles.
           </p>
-          <div className="hero-actions">
-            <ExploreUniviaLink />
-            <a className="button button--primary" href="#features">
-              Découvrir la plateforme
-            </a>
+          <div className={styles.actions}>
+            <Link href="#fonctionnalites" className={`${styles.btn} ${styles.btnPrimary}`}>
+              Découvrir UNIVIA
+            </Link>
+            <Link href="https://univiaschool.vercel.app/login" className={`${styles.btn} ${styles.btnSecondary}`}>
+              Accéder à mon espace
+            </Link>
           </div>
         </div>
 
-        <figure className="hero-product" aria-label="Aperçu illustratif de l'interface UNIVIA">
-          <div className="product-window">
-            <div className="product-window-bar">
-              <div className="window-controls" aria-hidden="true">
+        <div className={styles.visual} aria-hidden="true">
+          <div style={{ position: "absolute", zIndex: 2, top: 8, left: 8, padding: "4px 8px", borderRadius: 6, background: "rgba(255,255,255,.92)", color: "#45556b", fontSize: 10, fontWeight: 700, letterSpacing: ".04em" }}>APERÇU ILLUSTRATIF · DONNÉES FICTIVES</div>
+          <div className={styles.deviceFrame}>
+            <div className={styles.deviceHeader}>
+              <div className={styles.dots}>
                 <span />
                 <span />
                 <span />
               </div>
-              <span className="window-address">app.univia · espace de gestion</span>
-              <span className="window-menu" aria-hidden="true">•••</span>
             </div>
-
-            <div className="product-layout">
-              <nav className="product-sidebar" aria-label="Navigation de l'interface">
-                <div className="sidebar-logo">U</div>
-                <ul role="list" className="sidebar-nav">
-                  <li className="sidebar-item is-active">
-                    <span aria-hidden="true">▦</span>
-                    <span className="sr-only">Gestion administrative</span>
-                  </li>
-                  <li className="sidebar-item">
-                    <span aria-hidden="true">▣</span>
-                    <span className="sr-only">Formation et cours</span>
-                  </li>
-                  <li className="sidebar-item">
-                    <span aria-hidden="true">⌁</span>
-                    <span className="sr-only">Financement</span>
-                  </li>
-                  <li className="sidebar-item">
-                    <span aria-hidden="true">◷</span>
-                    <span className="sr-only">Présences</span>
-                  </li>
-                  <li className="sidebar-item">
-                    <span aria-hidden="true">§</span>
-                    <span className="sr-only">Rapports</span>
-                  </li>
-                </ul>
-                <span className="sidebar-bottom">?</span>
-              </nav>
-
-              <div className="product-main">
-                <div className="product-main-top">
-                  <div>
-                    <span className="preview-kicker">ESPACE DE GESTION</span>
-                    <h2>Vue d’ensemble</h2>
+            <div className={styles.deviceScreen}>
+              <div className={styles.dashboardPreview}>
+                <div className={styles.previewHeader}>
+                  <div className={styles.previewTitle}>Dashboard Direction</div>
+                  <div className={styles.previewActions}>
+                    <span className={styles.previewBtn} />
+                    <span className={styles.previewBtn} />
+                    <span className={styles.previewBtnPrimary} />
                   </div>
-                  <span className="preview-date">Aperçu illustratif</span>
                 </div>
-
-                <div className="preview-welcome">
-                  <div>
-                    <span>Bienvenue, direction</span>
-                    <strong>Tout gérer en un seul endroit.</strong>
+                <div className={styles.previewStats}>
+                  <div className={styles.statCard}>
+                    <span className={styles.statLabel}>Effectif</span>
+                    <span className={styles.statValue}>—</span>
                   </div>
-                  <div className="preview-avatar" aria-hidden="true">U</div>
+                  <div className={styles.statCard}>
+                    <span className={styles.statLabel}>Présents</span>
+                    <span className={styles.statValue}>—</span>
+                  </div>
+                  <div className={styles.statCard}>
+                    <span className={styles.statLabel}>Scans</span>
+                    <span className={styles.statValue}>—</span>
+                  </div>
+                  <div className={styles.statCard}>
+                    <span className={styles.statLabel}>Cours</span>
+                    <span className={styles.statValue}>—</span>
+                  </div>
                 </div>
-
-                <ul className="preview-tiles" role="list">
-                  <li>
-                    <article>
-                      <span className="tile-icon tile-icon--blue" aria-hidden="true">▦</span>
-                      <span>Administration</span>
-                      <strong>Établissement</strong>
-                      <small>Configuration et paramètres</small>
-                    </article>
-                  </li>
-                  <li>
-                    <article>
-                      <span className="tile-icon tile-icon--green" aria-hidden="true">✓</span>
-                      <span>Formation</span>
-                      <strong>Programmes et cours</strong>
-                      <small>Organisation pédagogique</small>
-                    </article>
-                  </li>
-                  <li>
-                    <article>
-                      <span className="tile-icon tile-icon--amber" aria-hidden="true">⌗</span>
-                      <span>Finance</span>
-                      <strong>Frais et règlements</strong>
-                      <small>Suivi des paiements</small>
-                    </article>
-                  </li>
-                  <li>
-                    <article>
-                      <span className="tile-icon tile-icon--teal" aria-hidden="true">⟳</span>
-                      <span>Présences</span>
-                      <strong>Cartes QR</strong>
-                      <small>Pointage et suivi</small>
-                    </article>
-                  </li>
-                </ul>
-
-                <ol className="preview-activity">
-                  <li className="activity-heading">
-                    <strong>Un workflow complet</strong>
-                    <span>Illustration</span>
-                  </li>
-                  <li className="activity-row">
-                    <span className="activity-symbol activity-symbol--blue">01</span>
-                    <span>
-                      <strong>Configurer</strong>
-                      <small>État établissement</small>
-                    </span>
-                    <span className="activity-state">Initial</span>
-                  </li>
-                  <li className="activity-row">
-                    <span className="activity-symbol activity-symbol--green">02</span>
-                    <span>
-                      <strong>Organiser</strong>
-                      <small>Données académiques</small>
-                    </span>
-                    <span className="activity-state">Actif</span>
-                  </li>
-                  <li className="activity-row">
-                    <span className="activity-symbol activity--amber">03</span>
-                    <span>
-                      <strong>Enregistrer</strong>
-                      <small>Presences et frais</small>
-                    </span>
-                    <span className="activity-state">En cours</span>
-                  </li>
-                  <li className="activity-row">
-                    <span className="activity-symbol activity-symbol--teal">04</span>
-                    <span>
-                      <strong>Consulter</strong>
-                      <small>Rapports et données</small>
-                    </span>
-                    <span className="activity-state">Disponible</span>
-                  </li>
-                </ol>
+                <div className={styles.previewTable}>
+                  <div className={styles.tableHeader}>
+                    <span>Classe</span>
+                    <span>Cours</span>
+                    <span>Salle</span>
+                    <span>Horaire</span>
+                    <span>Présents</span>
+                    <span>Absents</span>
+                  </div>
+                  <div className={styles.tableRow}>
+                    <span>Groupe A</span>
+                    <span>Cours 1</span>
+                    <span>Salle —</span>
+                    <span>Horaire —</span>
+                    <span className={styles.present}>—</span>
+                    <span className={styles.absent}>—</span>
+                  </div>
+                  <div className={styles.tableRow}>
+                    <span>Groupe B</span>
+                    <span>Cours 2</span>
+                    <span>Salle —</span>
+                    <span>Horaire —</span>
+                    <span className={styles.present}>—</span>
+                    <span className={styles.absent}>—</span>
+                  </div>
+                  <div className={styles.tableRow}>
+                    <span>Groupe C</span>
+                    <span>Cours 3</span>
+                    <span>Salle —</span>
+                    <span>Horaire —</span>
+                    <span className={styles.present}>—</span>
+                    <span className={styles.absent}>3</span>
+                  </div>
+                  <div className={styles.tableRow}>
+                    <span>Groupe D</span>
+                    <span>Cours 4</span>
+                    <span>Salle —</span>
+                    <span>Horaire —</span>
+                    <span className={styles.present}>—</span>
+                    <span className={styles.absent}>2</span>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <figcaption className="product-caption">
-              Représentation de l&amp;apos;interface — aucune donnée réelle affichée.
-            </figcaption>
           </div>
-        </figure>
+
+          <div className={styles.mobileFrame}>
+            <div className={styles.mobileHeader}>
+              <div className={styles.mobileTitle}>Scanner QR</div>
+            </div>
+            <div className={styles.mobileScreen}>
+              <div className={styles.scannerPreview}>
+                <div className={styles.cameraFrame}>
+                  <div className={styles.cameraOverlay}>
+                    <svg viewBox="0 0 120 120" className={styles.qrGuide} aria-hidden="true">
+                      <path
+                        d="M20 20h30M20 20v30M70 20h-30M70 20v30M20 100h30M20 100v-30M70 100h-30M70 100v-30"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+                    </svg>
+                  </div>
+                </div>
+                <div className={styles.scannerResult}>
+                  <div className={styles.resultAvatar} />
+                  <div className={styles.resultInfo}>
+                    <div className={styles.resultName}>Étudiant fictif</div>
+                    <div className={styles.resultClass}>Groupe A • Cours 1</div>
+                  </div>
+                  <div className={`${styles.resultStatus} ${styles.success}`}>Exemple d’état</div>
+                </div>
+                <div className={styles.scannerNav}>
+                  <button className={styles.navItem} aria-label="Accueil" />
+                  <button className={`${styles.navItem} ${styles.active}`} aria-label="Scanner" />
+                  <button className={styles.navItem} aria-label="Historique" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.scrollIndicator} aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M12 5v14M19 12l-7 7-7-7" />
+        </svg>
       </div>
     </section>
   );
 }
-
-HeroInner.displayName = "Hero";
-
-export default React.memo(HeroInner);
