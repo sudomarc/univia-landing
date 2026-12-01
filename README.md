@@ -72,7 +72,13 @@ Le domaine canonique de la landing page est `https://univia.page.gd/`.
 
 Le projet utilise `output: "export"` dans `next.config.ts` pour produire un export statique dans `out/`. Le déploiement doit servir le contenu exporté sans dépendre d’un serveur Next.js à l’exécution.
 
-Après `npm run build`, publier le contenu de `out/` à la racine documentaire du domaine configuré pour `univia.page.gd`. Ne pas téléverser le dossier `out` lui-même comme sous-répertoire si le domaine doit afficher le site à sa racine.
+Après `npm run build`, publier **le contenu** de `out/` (et non le dossier `out` lui-même) dans le répertoire documentaire associé à `univia.page.gd` sur InfinityFree.
+
+- Utiliser les paramètres FTP indiqués dans le compte InfinityFree ; ne pas stocker les identifiants dans le dépôt.
+- Dans le gestionnaire de fichiers / la section Domains d'InfinityFree, vérifier le répertoire réellement associé à `univia.page.gd` avant le transfert. Pour le domaine principal, il s'agit généralement de `htdocs/` ; un sous-domaine ou domaine additionnel peut avoir son propre répertoire, par exemple `univia.page.gd/htdocs/`.
+- Transférer les fichiers et dossiers générés à la racine de ce répertoire, en conservant notamment `_next/`, `robots.txt` et `sitemap.xml`. Ne pas créer un niveau supplémentaire `out/`.
+
+Le guide InfinityFree recommande le transfert FTP et précise que le chemin doit correspondre au répertoire documentaire du domaine : [How to upload files with FTP](https://forum.infinityfree.com/t/how-to-upload-files-with-ftp/49306).
 
 Après publication, vérifier au minimum :
 
