@@ -1,29 +1,32 @@
-import React from "react";
-import ExploreUniviaLink from "@/components/landing/DynamicExplorerButton";
+import Link from "next/link";
+import styles from "./CTA.module.css";
 
-function CTAInner(): React.ReactElement {
+export default function CTA() {
   return (
-    <section id="discover" className="cta-section" aria-labelledby="cta-heading">
-      <div className="cta-inner">
-        <div className="cta-orbit cta-orbit--one" aria-hidden="true" />
-        <div className="cta-orbit cta-orbit--two" aria-hidden="true" />
-        <p className="section-label section-label--light">Découvrez la plateforme</p>
-        <h2 id="cta-heading">Découvrez UNIVIA : une plateforme de gestion universitaire complète</h2>
-        <p>
-          UNIVIA centralise les opérations académiques, administratives et financières
-          de votre établissement. Prenez rendez-vous pour une démonstration personnalisée.
-        </p>
-        <div className="cta-actions">
-          <ExploreUniviaLink />
-          <a className="button button--primary" href="#features">
-            Voir les fonctionnalités
-          </a>
+    <section id="contact" className={styles.section} aria-labelledby="cta-title">
+      <div className={styles.container}>
+        <div className={styles.content}>
+          <div className={styles.textContent}>
+            <p className={styles.eyebrow}>Accès et prochaines étapes</p>
+            <h2 id="cta-title" className={styles.title}>
+              Un périmètre pilote centré sur les opérations essentielles
+            </h2>
+            <p className={styles.subtitle}>
+              Le périmètre fonctionnel et l’état de préparation sont à confirmer avant
+              toute utilisation par un nouvel établissement. Aucun formulaire de
+              démonstration ni contact commercial vérifié n’est configuré sur ce site.
+            </p>
+          </div>
+          <div className={styles.actions}>
+            <Link href="https://univiaschool.vercel.app/login" className={`${styles.btn} ${styles.btnPrimary}`}>
+              Connexion des utilisateurs autorisés
+            </Link>
+            <Link href="#fonctionnalites" className={`${styles.btn} ${styles.btnSecondary}`}>
+              Explorer les fonctionnalités
+            </Link>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
-CTAInner.displayName = "CTA";
-
-export default React.memo(CTAInner);
