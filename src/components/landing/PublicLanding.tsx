@@ -459,7 +459,7 @@ export default function PublicLanding() {
 
         <section className="final-cta" aria-labelledby="cta-title">
           <div className="container final-cta-inner">
-            <div><p className="eyebrow eyebrow-light">Faire évoluer le quotidien du campus</p><h2 id="cta-title">La prochaine étape commence <em>par une conversation.</em></h2><p>Vous représentez un établissement d’enseignement supérieur ? Définissons d’abord vos besoins, vos contraintes et un périmètre réaliste.</p></div>
+            <div><p className="eyebrow eyebrow-light">Faire évoluer le quotidien du campus</p><h2 id="cta-title">La prochaine étape commence <em>par une conversation.</em></h2><p>Découvrez le socle actuel d’UNIVIA, les domaines en cours de consolidation et les principes qui guident son évolution avec les établissements.</p></div>
             <div className="final-cta-actions">
               <a className="button button-accent" href={appUrl} target="_blank" rel="noreferrer">Accéder à mon espace <Icon name="arrow" /></a>
               <a className="text-link text-link-light" href={repositoryUrl} target="_blank" rel="noreferrer">Explorer le projet <span>↗</span></a>
