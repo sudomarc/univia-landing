@@ -4,12 +4,12 @@ import "./globals.css";
 
 const siteUrl = "https://univia.page.gd";
 const siteDescription =
-  "UNIVIA facilite le pointage scolaire par carte QR et le suivi des présences pour les établissements.";
+  "UNIVIA est une plateforme numérique destinée aux universités, instituts universitaires et écoles supérieures. Elle accompagne l’organisation du campus, le suivi des présences et l’évolution des services universitaires.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "UNIVIA — Pointage scolaire et suivi des présences",
+    default: "UNIVIA — La plateforme numérique de l’enseignement supérieur",
     template: "%s | UNIVIA",
   },
   description: siteDescription,
@@ -19,15 +19,18 @@ export const metadata: Metadata = {
   },
   keywords: [
     "UNIVIA",
-    "pointage QR",
-    "suivi des présences",
-    "cartes QR scolaires",
-    "établissement scolaire",
-    "Conakry",
+    "gestion universitaire",
+    "plateforme enseignement supérieur",
+    "université",
+    "institut supérieur",
+    "scolarité",
+    "présences QR",
+    "cartes étudiantes",
     "Guinée",
+    "Conakry",
   ],
   openGraph: {
-    title: "UNIVIA — Pointage scolaire et suivi des présences",
+    title: "UNIVIA — La plateforme numérique de l’enseignement supérieur",
     description: siteDescription,
     type: "website",
     locale: "fr_GN",
@@ -36,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "UNIVIA — Pointage scolaire et suivi des présences",
+    title: "UNIVIA — La plateforme numérique de l’enseignement supérieur",
     description: siteDescription,
   },
   robots: {
@@ -53,12 +56,17 @@ const structuredData = {
       name: "UNIVIA",
       url: siteUrl,
       description: siteDescription,
+      areaServed: {
+        "@type": "Country",
+        name: "Guinée",
+      },
     },
     {
       "@type": "WebSite",
       name: "UNIVIA",
       url: siteUrl,
       inLanguage: "fr-GN",
+      description: siteDescription,
     },
   ],
 };
